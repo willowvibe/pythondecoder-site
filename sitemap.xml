@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pythondecoder.com/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/work/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/hire/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/about/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://pythondecoder.com/projects/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://pythondecoder.com/videos/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/work/rag-docs-chatbot/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/work/pipelineprobe/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/work/observakit/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/work/data-pipeline-template/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pythondecoder.com/work/plm-bom-pipeline/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://pythondecoder.com/projects/pipelineprobe/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://pythondecoder.com/projects/observakit/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://pythondecoder.com/projects/rag-docs-chatbot/</loc><lastmod>2026-12-18</lastmod></url>

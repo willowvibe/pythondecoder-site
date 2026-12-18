@@ -147,9 +147,11 @@ def page(title: str, body: str, *, description: str, path: str, extra_head: str 
   <div class="wrap top-in">
     <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
     <nav>
+      {nav("/work/", "work", "work")}
       {nav("/videos/", "videos", "videos")}
       {nav("/projects/", "projects", "projects")}
-      {nav("/#about", "about", "about")}
+      {nav("/about/", "about", "about")}
+      <a class="btn-hire" href="/hire/">Hire me</a>
       <a class="btn-sub" href="{SUBSCRIBE_URL}">Subscribe</a>
     </nav>
   </div>
@@ -211,10 +213,11 @@ def build_home(projects: list[dict], videos: list[dict]) -> str:
     <div>
       <p class="kicker"><span class="prompt">$</span> whoami</p>
       <h1><span class="decode" data-text="Decoding Python">Decoding Python</span><br><span class="hl">by building real things.</span></h1>
-      <p class="lead">I'm Harish, a data engineer and Python developer. I build data tools and AI apps in the open, and I explain how they work on YouTube.</p>
+      <p class="lead">I'm Harish, a data engineer and Python developer. I build data pipelines and AI apps in the open, measure how well they work, and explain them on YouTube.</p>
       <div class="actions">
-        <a class="btn primary" href="{SUBSCRIBE_URL}">▶ Subscribe on YouTube</a>
-        <a class="btn" href="/projects/">See the projects</a>
+        <a class="btn primary" href="/work/">See my work</a>
+        <a class="btn" href="/hire/">Hire me</a>
+        <a class="btn" href="{SUBSCRIBE_URL}">▶ Subscribe</a>
       </div>
     </div>
     <div class="term" aria-hidden="true">
@@ -232,9 +235,19 @@ def build_home(projects: list[dict], videos: list[dict]) -> str:
   </div>
 </section>
 
-<section class="sec" id="videos">
+<section class="sec" id="work">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker"><span class="prompt">01</span> // latest videos</p><a class="link" href="/videos/">all videos →</a></div>
+    <div class="sec-head"><p class="kicker"><span class="prompt">01</span> // case studies</p><a class="link" href="/work/">all case studies →</a></div>
+    <h2>Proof, with numbers</h2>
+    <p class="sub">Each case study covers the problem, what I built, the measured result and its limits.</p>
+    <div class="pgrid">{"".join(case_card(c) for c in CASES)}</div>
+    <div class="sub-band"><p><strong>Need this for your data stack?</strong> I run fixed-scope pipeline audits and build RAG prototypes.</p><a class="btn primary" href="/hire/">Work with me</a></div>
+  </div>
+</section>
+
+<section class="sec alt" id="videos">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker"><span class="prompt">02</span> // latest videos</p><a class="link" href="/videos/">all videos →</a></div>
     <h2>Fresh from the channel</h2>
     {vids}
     <div class="sub-band">
@@ -244,9 +257,9 @@ def build_home(projects: list[dict], videos: list[dict]) -> str:
   </div>
 </section>
 
-<section class="sec alt" id="projects">
+<section class="sec" id="projects">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker"><span class="prompt">02</span> // built in the open</p><a class="link" href="{GITHUB_ORG}">github.com/willowvibe →</a></div>
+    <div class="sec-head"><p class="kicker"><span class="prompt">03</span> // built in the open</p><a class="link" href="{GITHUB_ORG}">github.com/willowvibe →</a></div>
     <h2>Projects you can clone and run</h2>
     <p class="sub">Real tools with real demos. Each one has a page that explains what it does and how to run it.</p>
     <div class="pgrid">{"".join(project_card(p) for p in featured)}</div>
@@ -255,18 +268,18 @@ def build_home(projects: list[dict], videos: list[dict]) -> str:
   </div>
 </section>
 
-<section class="sec" id="about">
+<section class="sec alt" id="about">
   <div class="wrap about">
     <div>
-      <p class="kicker"><span class="prompt">03</span> // about</p>
+      <p class="kicker"><span class="prompt">04</span> // about</p>
       <h2>Hi, I'm Harish.</h2>
       <p>I work as a data engineer, with hands-on experience in AI and the cloud. Python Decoder is where I share what I learn: videos that break Python down step by step, and the projects I build under <a href="{GITHUB_ORG}">willowvibe</a>.</p>
+      <p><a href="/about/">More about me →</a></p>
       <p>The channel covers Python fundamentals, new Python releases, tools like uv and DuckDB, and coding with AI agents such as Claude Code. The projects show the same ideas at full size, with tests, demos and docs.</p>
     </div>
     <div class="about-card">
       <p class="dim"># find me</p>
-      <p><a href="{CHANNEL_URL}">youtube.com/@pythondecoder101</a></p>
-      <p><a href="{GITHUB_ORG}">github.com/willowvibe</a></p>
+      {contact_lines()}
     </div>
   </div>
 </section>
@@ -385,6 +398,163 @@ def build_videos_index(videos: list[dict]) -> str:
     return page("Videos · Python Decoder", body, description="Python tutorials from the Python Decoder YouTube channel.", path="/videos/", active="videos")
 
 
+
+# ----------------------------------------------------------- portfolio pages
+CASES: list[dict] = []
+SITE_CFG: dict = {}
+
+
+def contact_items() -> list[tuple[str, str]]:
+    items = []
+    if SITE_CFG.get("email"):
+        items.append(("mailto:" + SITE_CFG["email"], SITE_CFG["email"]))
+    if SITE_CFG.get("linkedin"):
+        items.append((SITE_CFG["linkedin"], "LinkedIn"))
+    items.append((GITHUB_ORG, "github.com/willowvibe"))
+    items.append((CHANNEL_URL, "youtube.com/@pythondecoder101"))
+    return items
+
+
+def contact_lines() -> str:
+    return "\n      ".join(f'<p><a href="{e(h)}">{e(t)}</a></p>' for h, t in contact_items())
+
+
+def case_card(c: dict) -> str:
+    top = c["results"][0]
+    return f"""<a class="pcard case" href="/work/{c['slug']}/">
+  <div class="pcard-top"><span class="file">{e(c['slug'])}</span><span class="lang">{e(c['for'])}</span></div>
+  <div class="metric"><span class="mval">{e(top['value'])}</span><span class="mlab">{e(top['label'])}</span></div>
+  <h3>{e(c['name'])}</h3>
+  <p>{e(c['headline'])}</p>
+  <span class="more">read the case study →</span>
+</a>"""
+
+
+def build_case(c: dict) -> str:
+    metrics = "".join(f'<div class="metric big"><span class="mval">{e(r["value"])}</span><span class="mlab">{e(r["label"])}</span></div>' for r in c["results"])
+    flow = '<span class="arrow">→</span>'.join(f'<span class="node">{e(x)}</span>' for x in c["flow"])
+    built = "".join(f"<li>{e(x)}</li>" for x in c["built"])
+    limits = "".join(f"<li>{e(x)}</li>" for x in c["limits"])
+    stack = "".join(f"<li>{e(s)}</li>" for s in c["stack"])
+    demo = f'<a class="btn primary" href="{e(c["demo"])}">Live demo</a>' if c.get("demo") else ""
+    others = [x for x in CASES if x["slug"] != c["slug"]][:3]
+    body = f"""
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><a href="/work/">case studies</a> / {e(c['slug'])}</p>
+  <h1>{e(c['name'])}</h1>
+  <p class="lead">{e(c['headline'])}</p>
+  <div class="actions">{demo}<a class="btn" href="{e(c['repo'])}">View the code</a></div>
+  <ul class="stack big">{stack}</ul>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <div class="metrics">{metrics}</div>
+  <h2>The problem</h2>
+  <p class="body">{e(c['problem'])}</p>
+  <h2>What I built</h2>
+  <div class="flow">{flow}</div>
+  <ul class="ticks">{built}</ul>
+  <h2>Limits, stated plainly</h2>
+  <ul class="limits">{limits}</ul>
+  <h2>What I'd do next</h2>
+  <p class="body">{e(c['next'])}</p>
+  <div class="sub-band"><p><strong>Want this for your stack?</strong> I take on audits and builds like this one.</p><a class="btn primary" href="/hire/">Hire me</a></div>
+  <h2>More case studies</h2>
+  <div class="pgrid three">{"".join(case_card(x) for x in others)}</div>
+</div></section>
+"""
+    ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": c["name"], "headline": c["headline"],
+          "author": {"@type": "Person", "name": "Harish"}, "url": f"{SITE}/work/{c['slug']}/", "codeRepository": c["repo"]}
+    return page(f"{c['name']}: case study · Python Decoder", body, description=c["headline"], path=f"/work/{c['slug']}/",
+                active="work", extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>')
+
+
+def build_work_index() -> str:
+    body = f"""
+<section class="sec page-head"><div class="wrap">
+  <p class="kicker"><span class="prompt">$</span> ls work/</p>
+  <h1>Case studies</h1>
+  <p class="lead">Data pipelines, observability and AI systems I built, each with the measured result and its limits.</p>
+  <div class="actions"><a class="btn primary" href="/hire/">Hire me</a></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="pgrid">{"".join(case_card(c) for c in CASES)}</div></div></section>
+"""
+    return page("Case studies · Python Decoder", body, description="Case studies in data engineering and AI by Harish.", path="/work/", active="work")
+
+
+def build_hire() -> str:
+    price = SITE_CFG.get("audit_price") or "On request"
+    contact = "".join(f'<li><a href="{e(h)}">{e(t)}</a></li>' for h, t in contact_items())
+    resume = f'<a class="btn" href="{e(SITE_CFG["resume"])}">Download my résumé</a>' if SITE_CFG.get("resume") else ""
+    body = f"""
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><span class="prompt">$</span> hire --harish</p>
+  <h1>Work with me</h1>
+  <p class="lead">I help small data teams find what is wrong in their pipelines, and build AI features they can measure.</p>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <div class="offer main">
+    <p class="kicker">offer 01</p>
+    <h2>Data pipeline health audit</h2>
+    <p class="body">A read-only review of your Airflow, dbt and warehouse using <a href="/work/pipelineprobe/">PipelineProbe</a>. Nothing in your stack is changed.</p>
+    <ul class="ticks">
+      <li>A full audit report with a 0 to 100 health score.</li>
+      <li>A prioritized fix list naming each resource and the fix.</li>
+      <li>A 30-minute walkthrough call.</li>
+    </ul>
+    <p class="dim">Fixed scope, about one week · Price: {e(price)}</p>
+  </div>
+  <div class="offer">
+    <p class="kicker">offer 02</p>
+    <h2>RAG prototype with an eval</h2>
+    <p class="body">A chatbot over your own documents that cites its sources, delivered with a golden question set and a reproducible score, like the <a href="/work/rag-docs-chatbot/">RAG docs chatbot</a>.</p>
+  </div>
+  <div class="offer">
+    <p class="kicker">roles</p>
+    <h2>Open to remote roles</h2>
+    <p class="body">I'm a data engineer with hands-on AI and cloud experience, open to remote data engineering and AI roles. My India time zone overlaps with European afternoons.</p>
+    <div class="actions">{resume}<a class="btn" href="/about/">About me</a></div>
+  </div>
+  <h2>Get in touch</h2>
+  <ul class="contact">{contact}</ul>
+</div></section>
+"""
+    return page("Hire me · Python Decoder", body, description="Pipeline health audits and RAG prototypes by Harish, a data engineer.", path="/hire/", active="hire")
+
+
+def build_about() -> str:
+    contact = "".join(f'<li><a href="{e(h)}">{e(t)}</a></li>' for h, t in contact_items())
+    resume = f'<a class="btn primary" href="{e(SITE_CFG["resume"])}">Download my résumé</a>' if SITE_CFG.get("resume") else ""
+    same = [GITHUB_ORG, CHANNEL_URL] + ([SITE_CFG["linkedin"]] if SITE_CFG.get("linkedin") else [])
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Harish", "jobTitle": "Data engineer",
+          "url": SITE + "/about/", "sameAs": same,
+          "knowsAbout": ["Python", "Data engineering", "Airflow", "dbt", "RAG", "LLM evaluation"]}
+    skills = [
+        ("Data", ["Python", "SQL", "Airflow", "dbt", "Postgres", "DuckDB", "BigQuery", "Snowflake", "PySpark"], "/work/pipelineprobe/"),
+        ("Data quality", ["dbt tests", "freshness and volume checks", "anomaly detection"], "/work/observakit/"),
+        ("AI", ["RAG", "pgvector", "reranking", "LLM evals", "MCP servers"], "/work/rag-docs-chatbot/"),
+        ("Delivery", ["Docker", "GitHub Actions CI", "FastAPI", "Copier templates"], "/work/data-pipeline-template/"),
+    ]
+    sk = "".join(f'<li><a href="{href}"><strong>{e(g)}</strong></a> {e(", ".join(items))}</li>' for g, items, href in skills)
+    body = f"""
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><span class="prompt">$</span> cat about.md</p>
+  <h1>Hi, I'm Harish.</h1>
+  <p class="lead">I'm a data engineer and Python developer with hands-on AI and cloud experience, working remotely from India.</p>
+  <div class="actions">{resume}<a class="btn" href="/hire/">Hire me</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <p class="body">By day I build data pipelines. Outside work I build open-source data tools and AI apps under <a href="{GITHUB_ORG}">willowvibe</a>, and I explain Python on the <a href="{CHANNEL_URL}">Python Decoder</a> YouTube channel.</p>
+  <p class="body">I care about measuring what I build: a health score for a pipeline, an eval score for a chatbot, a test that fails for exactly one reason. The <a href="/work/">case studies</a> show that in practice.</p>
+  <h2>Skills</h2>
+  <ul class="ticks">{sk}</ul>
+  <h2>Contact</h2>
+  <ul class="contact">{contact}</ul>
+</div></section>
+"""
+    return page("About Harish · Python Decoder", body, description="Harish is a data engineer and Python developer building data tools and AI apps in the open.",
+                path="/about/", active="about", extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>')
+
+
 def write(rel: str, text: str) -> None:
     out = ROOT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -394,6 +564,11 @@ def write(rel: str, text: str) -> None:
 def main() -> None:
     offline = "--offline" in sys.argv
     projects = json.loads((DATA / "projects.json").read_text(encoding="utf-8"))
+    CASES[:] = json.loads((DATA / "case_studies.json").read_text(encoding="utf-8"))
+    SITE_CFG.update(json.loads((DATA / "site.json").read_text(encoding="utf-8")))
+    for key in ("email", "linkedin", "resume"):
+        if not SITE_CFG.get(key):
+            print(f"note: data/site.json has no {key} yet; it is left off the pages", file=sys.stderr)
     saved = json.loads((DATA / "videos.json").read_text(encoding="utf-8"))
     videos = merge_videos(saved, None if offline else fetch_videos())
     (DATA / "videos.json").write_text(json.dumps(videos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -403,6 +578,11 @@ def main() -> None:
     for p in projects:
         if p.get("featured"):
             write(f"projects/{p['slug']}/index.html", build_project(p))
+    write("work/index.html", build_work_index())
+    for c in CASES:
+        write(f"work/{c['slug']}/index.html", build_case(c))
+    write("hire/index.html", build_hire())
+    write("about/index.html", build_about())
     write("videos/index.html", build_videos_index(videos))
     for v in videos:
         write(f"videos/{v['id']}/index.html", build_video(v, videos))
@@ -415,7 +595,7 @@ def main() -> None:
   <div class="actions"><a class="btn primary" href="/">Go home</a></div>
 </div></section>""", description="Page not found.", path="/404.html"))
 
-    urls = ["/", "/projects/", "/videos/"] + [f"/projects/{p['slug']}/" for p in projects if p.get("featured")] + [f"/videos/{v['id']}/" for v in videos]
+    urls = ["/", "/work/", "/hire/", "/about/", "/projects/", "/videos/"] + [f"/work/{c['slug']}/" for c in CASES] + [f"/projects/{p['slug']}/" for p in projects if p.get("featured")] + [f"/videos/{v['id']}/" for v in videos]
     today = datetime.now(timezone.utc).date().isoformat()
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")

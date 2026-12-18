@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PipelineProbe: case study · Python Decoder</title>
+<meta name="description" content="One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix">
+<link rel="canonical" href="https://pythondecoder.com/work/pipelineprobe/">
+<meta property="og:title" content="PipelineProbe: case study · Python Decoder">
+<meta property="og:description" content="One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix">
+<meta property="og:url" content="https://pythondecoder.com/work/pipelineprobe/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "PipelineProbe", "headline": "One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix", "author": {"@type": "Person", "name": "Harish"}, "url": "https://pythondecoder.com/work/pipelineprobe/", "codeRepository": "https://github.com/willowvibe/pipelineprobe"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/work/" class="active">work</a>
+      <a href="/videos/">videos</a>
+      <a href="/projects/">projects</a>
+      <a href="/about/">about</a>
+      <a class="btn-hire" href="/hire/">Hire me</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><a href="/work/">case studies</a> / pipelineprobe</p>
+  <h1>PipelineProbe</h1>
+  <p class="lead">One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix</p>
+  <div class="actions"><a class="btn primary" href="https://willowvibe.github.io/pipelineprobe/">Live demo</a><a class="btn" href="https://github.com/willowvibe/pipelineprobe">View the code</a></div>
+  <ul class="stack big"><li>Python</li><li>Airflow</li><li>dbt</li><li>Postgres</li><li>BigQuery</li><li>Snowflake</li></ul>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <div class="metrics"><div class="metric big"><span class="mval">30/100</span><span class="mlab">health score of the sample audit</span></div><div class="metric big"><span class="mval">2 + 5</span><span class="mlab">critical issues and warnings found</span></div><div class="metric big"><span class="mval">8</span><span class="mlab">demo DAGs in the quickstart stack</span></div><div class="metric big"><span class="mval">1</span><span class="mlab">command, read-only</span></div></div>
+  <h2>The problem</h2>
+  <p class="body">Small data teams rarely know how healthy their pipelines are until something breaks. Failing DAGs, untested dbt models and oversized tables pile up quietly, and nobody has time to go looking.</p>
+  <h2>What I built</h2>
+  <div class="flow"><span class="node">Airflow API</span><span class="arrow">→</span><span class="node">dbt artifacts</span><span class="arrow">→</span><span class="node">Warehouse</span><span class="arrow">→</span><span class="node">Checks</span><span class="arrow">→</span><span class="node">Health score 0-100</span><span class="arrow">→</span><span class="node">HTML + JSON report</span></div>
+  <ul class="ticks"><li>Airflow checks for DAG failure rates, tasks with no retries and stale DAGs.</li><li>dbt checks for models with zero tests, models whose last run failed and models with no description.</li><li>Warehouse checks for very large Postgres tables and tables missing created_at or updated_at, plus opt-in BigQuery and Snowflake cost insights.</li><li>One prioritized report with a 0 to 100 health score, as HTML and JSON, plus a CI gate and a diff between runs.</li><li>Published on PyPI, with a Docker quickstart that runs 8 demo DAGs and the full audit.</li></ul>
+  <h2>Limits, stated plainly</h2>
+  <ul class="limits"><li>It makes no SLA findings, because Airflow 2.7.1 does not expose task SLA settings through its API.</li><li>The demo runs on synthetic sample data, not client data.</li></ul>
+  <h2>What I'd do next</h2>
+  <p class="body">Add more warehouse checks and an Airflow 3 path, and turn repeat findings into suggested fixes.</p>
+  <div class="sub-band"><p><strong>Want this for your stack?</strong> I take on audits and builds like this one.</p><a class="btn primary" href="/hire/">Hire me</a></div>
+  <h2>More case studies</h2>
+  <div class="pgrid three"><a class="pcard case" href="/work/rag-docs-chatbot/">
+  <div class="pcard-top"><span class="file">rag-docs-chatbot</span><span class="lang">AI and LLM roles</span></div>
+  <div class="metric"><span class="mval">87.5%</span><span class="mlab">evidence hit@5 (vector search)</span></div>
+  <h3>RAG docs chatbot</h3>
+  <p>A document chatbot that cites its sources, with an eval score anyone can reproduce</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/observakit/">
+  <div class="pcard-top"><span class="file">observakit</span><span class="lang">data platform and analytics engineering roles</span></div>
+  <div class="metric"><span class="mval">15 min</span><span class="mlab">for a freshness alert to fire</span></div>
+  <h3>ObservaKit</h3>
+  <p>A self-hosted data observability kit that catches stale, broken and drifting tables</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/data-pipeline-template/">
+  <div class="pcard-top"><span class="file">data-pipeline-template</span><span class="lang">data engineering roles and new client projects</span></div>
+  <div class="metric"><span class="mval">4</span><span class="mlab">warehouse × orchestrator combinations tested in CI</span></div>
+  <h3>Data pipeline template</h3>
+  <p>Start a client data project in a day, with tests and CI already in place</p>
+  <span class="more">read the case study →</span>
+</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG docs chatbot: case study · Python Decoder</title>
+<meta name="description" content="A document chatbot that cites its sources, with an eval score anyone can reproduce">
+<link rel="canonical" href="https://pythondecoder.com/work/rag-docs-chatbot/">
+<meta property="og:title" content="RAG docs chatbot: case study · Python Decoder">
+<meta property="og:description" content="A document chatbot that cites its sources, with an eval score anyone can reproduce">
+<meta property="og:url" content="https://pythondecoder.com/work/rag-docs-chatbot/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "RAG docs chatbot", "headline": "A document chatbot that cites its sources, with an eval score anyone can reproduce", "author": {"@type": "Person", "name": "Harish"}, "url": "https://pythondecoder.com/work/rag-docs-chatbot/", "codeRepository": "https://github.com/willowvibe/rag-docs-chatbot"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/work/" class="active">work</a>
+      <a href="/videos/">videos</a>
+      <a href="/projects/">projects</a>
+      <a href="/about/">about</a>
+      <a class="btn-hire" href="/hire/">Hire me</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><a href="/work/">case studies</a> / rag-docs-chatbot</p>
+  <h1>RAG docs chatbot</h1>
+  <p class="lead">A document chatbot that cites its sources, with an eval score anyone can reproduce</p>
+  <div class="actions"><a class="btn primary" href="https://rag-docs-chatbot-three.vercel.app">Live demo</a><a class="btn" href="https://github.com/willowvibe/rag-docs-chatbot">View the code</a></div>
+  <ul class="stack big"><li>Python</li><li>FastAPI</li><li>Postgres</li><li>pgvector</li><li>BGE</li><li>Docker</li></ul>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <div class="metrics"><div class="metric big"><span class="mval">87.5%</span><span class="mlab">evidence hit@5 (vector search)</span></div><div class="metric big"><span class="mval">0.97</span><span class="mlab">faithfulness, LLM judge</span></div><div class="metric big"><span class="mval">92.5%</span><span class="mlab">hit@5 with hybrid search + reranker</span></div><div class="metric big"><span class="mval">0.713 → 0.805</span><span class="mlab">MRR, vector only → hybrid + rerank</span></div></div>
+  <h2>The problem</h2>
+  <p class="body">Most document chatbots are shown with a few hand-picked questions, so nobody knows how often they retrieve the right passage or make things up. Teams need answers they can trace back to a source, and a number that says how well retrieval works before they trust it.</p>
+  <h2>What I built</h2>
+  <div class="flow"><span class="node">Documents</span><span class="arrow">→</span><span class="node">Chunk + BGE embed</span><span class="arrow">→</span><span class="node">pgvector search</span><span class="arrow">→</span><span class="node">Rerank (optional)</span><span class="arrow">→</span><span class="node">LLM answer with [n] citations</span><span class="arrow">→</span><span class="node">40-question eval</span></div>
+  <ul class="ticks"><li>Ingestion for PDF, Markdown and HTML, with local BGE embeddings stored in Postgres with pgvector.</li><li>Answers grounded in retrieved passages with numbered citations, and an explicit refusal when the documents don&#x27;t hold the answer.</li><li>Optional hybrid search (vector plus keyword, fused with reciprocal rank fusion) and a MiniLM cross-encoder reranker.</li><li>A rate-limited FastAPI service and web UI, a fallback chain across model providers, a Docker quickstart and CI.</li><li>A 40-question golden set and an eval harness that regenerates every number from a fresh clone.</li></ul>
+  <h2>Limits, stated plainly</h2>
+  <ul class="limits"><li>Faithfulness is judged by the same model that answers, so it is self-assessed and indicative, not precise.</li><li>5 of the 40 questions miss retrieval entirely, mostly everyday-wording paraphrases.</li><li>Reranking adds about 1.25 seconds per question on a 16-thread CPU.</li></ul>
+  <h2>What I'd do next</h2>
+  <p class="body">Close the paraphrase gap with query rewriting, and add a judge model that is separate from the answering model so faithfulness is no longer self-assessed.</p>
+  <div class="sub-band"><p><strong>Want this for your stack?</strong> I take on audits and builds like this one.</p><a class="btn primary" href="/hire/">Hire me</a></div>
+  <h2>More case studies</h2>
+  <div class="pgrid three"><a class="pcard case" href="/work/pipelineprobe/">
+  <div class="pcard-top"><span class="file">pipelineprobe</span><span class="lang">data engineering roles and pipeline audits</span></div>
+  <div class="metric"><span class="mval">30/100</span><span class="mlab">health score of the sample audit</span></div>
+  <h3>PipelineProbe</h3>
+  <p>One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/observakit/">
+  <div class="pcard-top"><span class="file">observakit</span><span class="lang">data platform and analytics engineering roles</span></div>
+  <div class="metric"><span class="mval">15 min</span><span class="mlab">for a freshness alert to fire</span></div>
+  <h3>ObservaKit</h3>
+  <p>A self-hosted data observability kit that catches stale, broken and drifting tables</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/data-pipeline-template/">
+  <div class="pcard-top"><span class="file">data-pipeline-template</span><span class="lang">data engineering roles and new client projects</span></div>
+  <div class="metric"><span class="mval">4</span><span class="mlab">warehouse × orchestrator combinations tested in CI</span></div>
+  <h3>Data pipeline template</h3>
+  <p>Start a client data project in a day, with tests and CI already in place</p>
+  <span class="more">read the case study →</span>
+</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

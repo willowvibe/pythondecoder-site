@@ -1,0 +1,145 @@
+[
+  {
+    "slug": "rag-docs-chatbot",
+    "name": "RAG docs chatbot",
+    "headline": "A document chatbot that cites its sources, with an eval score anyone can reproduce",
+    "for": "AI and LLM roles",
+    "problem": "Most document chatbots are shown with a few hand-picked questions, so nobody knows how often they retrieve the right passage or make things up. Teams need answers they can trace back to a source, and a number that says how well retrieval works before they trust it.",
+    "built": [
+      "Ingestion for PDF, Markdown and HTML, with local BGE embeddings stored in Postgres with pgvector.",
+      "Answers grounded in retrieved passages with numbered citations, and an explicit refusal when the documents don't hold the answer.",
+      "Optional hybrid search (vector plus keyword, fused with reciprocal rank fusion) and a MiniLM cross-encoder reranker.",
+      "A rate-limited FastAPI service and web UI, a fallback chain across model providers, a Docker quickstart and CI.",
+      "A 40-question golden set and an eval harness that regenerates every number from a fresh clone."
+    ],
+    "flow": ["Documents", "Chunk + BGE embed", "pgvector search", "Rerank (optional)", "LLM answer with [n] citations", "40-question eval"],
+    "results": [
+      {"value": "87.5%", "label": "evidence hit@5 (vector search)"},
+      {"value": "0.97", "label": "faithfulness, LLM judge"},
+      {"value": "92.5%", "label": "hit@5 with hybrid search + reranker"},
+      {"value": "0.713 → 0.805", "label": "MRR, vector only → hybrid + rerank"}
+    ],
+    "limits": [
+      "Faithfulness is judged by the same model that answers, so it is self-assessed and indicative, not precise.",
+      "5 of the 40 questions miss retrieval entirely, mostly everyday-wording paraphrases.",
+      "Reranking adds about 1.25 seconds per question on a 16-thread CPU."
+    ],
+    "next": "Close the paraphrase gap with query rewriting, and add a judge model that is separate from the answering model so faithfulness is no longer self-assessed.",
+    "repo": "https://github.com/willowvibe/rag-docs-chatbot",
+    "demo": "https://rag-docs-chatbot-three.vercel.app",
+    "stack": ["Python", "FastAPI", "Postgres", "pgvector", "BGE", "Docker"]
+  },
+  {
+    "slug": "pipelineprobe",
+    "name": "PipelineProbe",
+    "headline": "One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix",
+    "for": "data engineering roles and pipeline audits",
+    "problem": "Small data teams rarely know how healthy their pipelines are until something breaks. Failing DAGs, untested dbt models and oversized tables pile up quietly, and nobody has time to go looking.",
+    "built": [
+      "Airflow checks for DAG failure rates, tasks with no retries and stale DAGs.",
+      "dbt checks for models with zero tests, models whose last run failed and models with no description.",
+      "Warehouse checks for very large Postgres tables and tables missing created_at or updated_at, plus opt-in BigQuery and Snowflake cost insights.",
+      "One prioritized report with a 0 to 100 health score, as HTML and JSON, plus a CI gate and a diff between runs.",
+      "Published on PyPI, with a Docker quickstart that runs 8 demo DAGs and the full audit."
+    ],
+    "flow": ["Airflow API", "dbt artifacts", "Warehouse", "Checks", "Health score 0-100", "HTML + JSON report"],
+    "results": [
+      {"value": "30/100", "label": "health score of the sample audit"},
+      {"value": "2 + 5", "label": "critical issues and warnings found"},
+      {"value": "8", "label": "demo DAGs in the quickstart stack"},
+      {"value": "1", "label": "command, read-only"}
+    ],
+    "limits": [
+      "It makes no SLA findings, because Airflow 2.7.1 does not expose task SLA settings through its API.",
+      "The demo runs on synthetic sample data, not client data."
+    ],
+    "next": "Add more warehouse checks and an Airflow 3 path, and turn repeat findings into suggested fixes.",
+    "repo": "https://github.com/willowvibe/pipelineprobe",
+    "demo": "https://willowvibe.github.io/pipelineprobe/",
+    "stack": ["Python", "Airflow", "dbt", "Postgres", "BigQuery", "Snowflake"]
+  },
+  {
+    "slug": "observakit",
+    "name": "ObservaKit",
+    "headline": "A self-hosted data observability kit that catches stale, broken and drifting tables",
+    "for": "data platform and analytics engineering roles",
+    "problem": "When a pipeline breaks at night, stakeholders usually find out first from a stale dashboard. Commercial observability tools fix that, but small teams can't justify the contract.",
+    "built": [
+      "Freshness, volume, schema and custom SQL checks against the warehouse.",
+      "Volume anomaly detection with a Z-score against a 7-day rolling average, with backfill detection to avoid false alarms.",
+      "Alerts to Slack, Teams, PagerDuty, email, Discord and webhooks, with mute windows and noise-aware deduplication.",
+      "A dashboard, an API, and Prometheus and Grafana integration, all started with one command."
+    ],
+    "flow": ["Warehouse", "Freshness / volume / schema checks", "Anomaly scoring", "Dedup + mute", "Alerts", "Dashboard + Grafana"],
+    "results": [
+      {"value": "15 min", "label": "for a freshness alert to fire"},
+      {"value": "7-day", "label": "rolling baseline for volume anomalies"},
+      {"value": "6", "label": "alert channels supported"},
+      {"value": "1", "label": "command to start the full demo"}
+    ],
+    "limits": [
+      "Failed alerts are logged but not retried yet.",
+      "The demo warehouse is seeded sample data with deliberate failures; its 7-day history is generated."
+    ],
+    "next": "Add alert retries, column-level lineage and an incident timeline.",
+    "repo": "https://github.com/willowvibe/ObservaKit",
+    "demo": "https://willowvibe.github.io/ObservaKit/",
+    "stack": ["Python", "FastAPI", "dbt", "Prometheus", "Grafana", "Docker"]
+  },
+  {
+    "slug": "data-pipeline-template",
+    "name": "Data pipeline template",
+    "headline": "Start a client data project in a day, with tests and CI already in place",
+    "for": "data engineering roles and new client projects",
+    "problem": "Every new data project starts by rebuilding the same scaffolding: ingestion, a warehouse, dbt, tests, CI and Docker. Done in a hurry, the tests and docs are the first thing skipped.",
+    "built": [
+      "A Copier template that generates a working project from one command, with Open-Meteo weather ingestion as the example source.",
+      "A choice of DuckDB for a zero-setup local start or Postgres 16, and optional Airflow orchestration.",
+      "dbt with typed staging, documented marts, grain tests, accepted ranges, relationship tests and source freshness.",
+      "Quality gates: ruff, sqlfluff, pre-commit and pytest, with an offline path from a recorded fixture.",
+      "Updates through Copier's three-way merge, proven by its own test."
+    ],
+    "flow": ["copier copy", "Ingest (Open-Meteo)", "DuckDB or Postgres", "dbt models + tests", "Airflow (optional)", "CI"],
+    "results": [
+      {"value": "4", "label": "warehouse × orchestrator combinations tested in CI"},
+      {"value": "1", "label": "command to generate a project"},
+      {"value": "1 day", "label": "to a running client project"},
+      {"value": "Offline", "label": "tests run with no network"}
+    ],
+    "limits": [
+      "It ships one example source; real projects swap in their own ingestion."
+    ],
+    "next": "Add more source connectors and a cloud warehouse option.",
+    "repo": "https://github.com/willowvibe/data-pipeline-template",
+    "demo": "https://willowvibe.github.io/data-pipeline-template/",
+    "stack": ["Python", "Copier", "dbt", "DuckDB", "Postgres", "Airflow"]
+  },
+  {
+    "slug": "plm-bom-pipeline",
+    "name": "PLM BOM pipeline",
+    "headline": "Product data into tested analytics, with each data-quality defect caught by exactly its own test",
+    "for": "analytics engineering and data quality work",
+    "problem": "Manufacturing product data (parts, multi-level bills of material and change orders) is full of quiet errors such as cycles, orphan parts and unit mismatches. Generic tests either miss them or fail for the wrong reason.",
+    "built": [
+      "A deterministic generator for a fictional bicycle maker: the same seed always gives byte-identical files.",
+      "dbt staging, a recursive BOM explosion with a cycle guard, and seven marts covering cost roll-ups, where-used, change impact and PLM to ERP reconciliation.",
+      "Eight switchable defects, each paired with one singular dbt test.",
+      "A check that runs clean data, each defect alone and all eight together, and proves every test fails only for its own defect.",
+      "A self-contained static report with no JavaScript."
+    ],
+    "flow": ["Seeded generator", "CSV files", "dbt staging", "BOM explosion", "7 marts", "Defect tests + report"],
+    "results": [
+      {"value": "2,000", "label": "parts across 18 products"},
+      {"value": "2,027", "label": "multi-level BOM lines"},
+      {"value": "8 / 8", "label": "defects caught by exactly their own test"},
+      {"value": "188", "label": "dbt nodes passing on clean data"}
+    ],
+    "limits": [
+      "All data is synthetic; a real PLM export would need its own staging layer."
+    ],
+    "next": "Load a real PLM export format and add revision-aware cost history.",
+    "repo": "https://github.com/willowvibe/plm-bom-pipeline",
+    "demo": "https://willowvibe.github.io/plm-bom-pipeline/",
+    "stack": ["Python", "dbt", "DuckDB", "SQL"]
+  }
+]

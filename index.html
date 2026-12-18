@@ -22,9 +22,11 @@
   <div class="wrap top-in">
     <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
     <nav>
+      <a href="/work/">work</a>
       <a href="/videos/">videos</a>
       <a href="/projects/">projects</a>
-      <a href="/#about">about</a>
+      <a href="/about/">about</a>
+      <a class="btn-hire" href="/hire/">Hire me</a>
       <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
     </nav>
   </div>
@@ -36,10 +38,11 @@
     <div>
       <p class="kicker"><span class="prompt">$</span> whoami</p>
       <h1><span class="decode" data-text="Decoding Python">Decoding Python</span><br><span class="hl">by building real things.</span></h1>
-      <p class="lead">I'm Harish, a data engineer and Python developer. I build data tools and AI apps in the open, and I explain how they work on YouTube.</p>
+      <p class="lead">I'm Harish, a data engineer and Python developer. I build data pipelines and AI apps in the open, measure how well they work, and explain them on YouTube.</p>
       <div class="actions">
-        <a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">▶ Subscribe on YouTube</a>
-        <a class="btn" href="/projects/">See the projects</a>
+        <a class="btn primary" href="/work/">See my work</a>
+        <a class="btn" href="/hire/">Hire me</a>
+        <a class="btn" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">▶ Subscribe</a>
       </div>
     </div>
     <div class="term" aria-hidden="true">
@@ -57,9 +60,49 @@
   </div>
 </section>
 
-<section class="sec" id="videos">
+<section class="sec" id="work">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker"><span class="prompt">01</span> // latest videos</p><a class="link" href="/videos/">all videos →</a></div>
+    <div class="sec-head"><p class="kicker"><span class="prompt">01</span> // case studies</p><a class="link" href="/work/">all case studies →</a></div>
+    <h2>Proof, with numbers</h2>
+    <p class="sub">Each case study covers the problem, what I built, the measured result and its limits.</p>
+    <div class="pgrid"><a class="pcard case" href="/work/rag-docs-chatbot/">
+  <div class="pcard-top"><span class="file">rag-docs-chatbot</span><span class="lang">AI and LLM roles</span></div>
+  <div class="metric"><span class="mval">87.5%</span><span class="mlab">evidence hit@5 (vector search)</span></div>
+  <h3>RAG docs chatbot</h3>
+  <p>A document chatbot that cites its sources, with an eval score anyone can reproduce</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/pipelineprobe/">
+  <div class="pcard-top"><span class="file">pipelineprobe</span><span class="lang">data engineering roles and pipeline audits</span></div>
+  <div class="metric"><span class="mval">30/100</span><span class="mlab">health score of the sample audit</span></div>
+  <h3>PipelineProbe</h3>
+  <p>One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/observakit/">
+  <div class="pcard-top"><span class="file">observakit</span><span class="lang">data platform and analytics engineering roles</span></div>
+  <div class="metric"><span class="mval">15 min</span><span class="mlab">for a freshness alert to fire</span></div>
+  <h3>ObservaKit</h3>
+  <p>A self-hosted data observability kit that catches stale, broken and drifting tables</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/data-pipeline-template/">
+  <div class="pcard-top"><span class="file">data-pipeline-template</span><span class="lang">data engineering roles and new client projects</span></div>
+  <div class="metric"><span class="mval">4</span><span class="mlab">warehouse × orchestrator combinations tested in CI</span></div>
+  <h3>Data pipeline template</h3>
+  <p>Start a client data project in a day, with tests and CI already in place</p>
+  <span class="more">read the case study →</span>
+</a><a class="pcard case" href="/work/plm-bom-pipeline/">
+  <div class="pcard-top"><span class="file">plm-bom-pipeline</span><span class="lang">analytics engineering and data quality work</span></div>
+  <div class="metric"><span class="mval">2,000</span><span class="mlab">parts across 18 products</span></div>
+  <h3>PLM BOM pipeline</h3>
+  <p>Product data into tested analytics, with each data-quality defect caught by exactly its own test</p>
+  <span class="more">read the case study →</span>
+</a></div>
+    <div class="sub-band"><p><strong>Need this for your data stack?</strong> I run fixed-scope pipeline audits and build RAG prototypes.</p><a class="btn primary" href="/hire/">Work with me</a></div>
+  </div>
+</section>
+
+<section class="sec alt" id="videos">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker"><span class="prompt">02</span> // latest videos</p><a class="link" href="/videos/">all videos →</a></div>
     <h2>Fresh from the channel</h2>
     <div class="vgrid"><a class="vcard" href="/videos/afpSpDeHI-4/">
   <div class="vthumb"><img src="https://i.ytimg.com/vi/afpSpDeHI-4/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
@@ -87,9 +130,9 @@
   </div>
 </section>
 
-<section class="sec alt" id="projects">
+<section class="sec" id="projects">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker"><span class="prompt">02</span> // built in the open</p><a class="link" href="https://github.com/willowvibe">github.com/willowvibe →</a></div>
+    <div class="sec-head"><p class="kicker"><span class="prompt">03</span> // built in the open</p><a class="link" href="https://github.com/willowvibe">github.com/willowvibe →</a></div>
     <h2>Projects you can clone and run</h2>
     <p class="sub">Real tools with real demos. Each one has a page that explains what it does and how to run it.</p>
     <div class="pgrid"><a class="pcard" href="/projects/pipelineprobe/">
@@ -134,18 +177,19 @@
   </div>
 </section>
 
-<section class="sec" id="about">
+<section class="sec alt" id="about">
   <div class="wrap about">
     <div>
-      <p class="kicker"><span class="prompt">03</span> // about</p>
+      <p class="kicker"><span class="prompt">04</span> // about</p>
       <h2>Hi, I'm Harish.</h2>
       <p>I work as a data engineer, with hands-on experience in AI and the cloud. Python Decoder is where I share what I learn: videos that break Python down step by step, and the projects I build under <a href="https://github.com/willowvibe">willowvibe</a>.</p>
+      <p><a href="/about/">More about me →</a></p>
       <p>The channel covers Python fundamentals, new Python releases, tools like uv and DuckDB, and coding with AI agents such as Claude Code. The projects show the same ideas at full size, with tests, demos and docs.</p>
     </div>
     <div class="about-card">
       <p class="dim"># find me</p>
-      <p><a href="https://www.youtube.com/@pythondecoder101">youtube.com/@pythondecoder101</a></p>
       <p><a href="https://github.com/willowvibe">github.com/willowvibe</a></p>
+      <p><a href="https://www.youtube.com/@pythondecoder101">youtube.com/@pythondecoder101</a></p>
     </div>
   </div>
 </section>
