@@ -41,3 +41,14 @@ nav a:hover { color: var(--accent); }
 .post p { margin: 0; color: var(--muted); }
 
 .site-footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font-size: .9rem; }
+
+.video { position: relative; aspect-ratio: 16 / 9; margin: 24px 0; border-radius: 12px; overflow: hidden; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; }
+.card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.card p { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.card .links { margin-top: auto; margin-bottom: 0; font-weight: 600; }
+.tag { font-size: .7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--alt); color: var(--muted); vertical-align: middle; }
+.more { margin-top: 24px; }

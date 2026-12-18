@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Python Decoder: learn Python, one idea at a time</title>
-  <meta name="description" content="Python Decoder is a blog and YouTube channel that breaks Python down into clear, practical lessons.">
+  <meta name="description" content="Python Decoder: Python tutorials on YouTube and open-source apps and data tools from willowvibe.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,8 +12,9 @@
     <div class="wrap">
       <a class="logo" href="/">Python<span>Decoder</span></a>
       <nav>
+        <a href="#youtube">Videos</a>
+        <a href="#open-source">Open source</a>
         <a href="#posts">Posts</a>
-        <a href="#youtube">YouTube</a>
         <a href="#about">About</a>
       </nav>
     </div>
@@ -23,15 +24,94 @@
     <section class="hero">
       <div class="wrap">
         <h1>Decoding Python, one idea at a time.</h1>
-        <p>Clear, practical lessons on Python, from the basics to real projects, written and recorded by a working Python developer.</p>
+        <p>Python tutorials on YouTube, plus apps and data tools built in the open. From basic data types to web development, data pipelines and machine learning.</p>
         <div class="actions">
           <a class="btn primary" href="#youtube">Watch on YouTube</a>
-          <a class="btn" href="#posts">Read the blog</a>
+          <a class="btn" href="#open-source">See the open-source work</a>
         </div>
       </div>
     </section>
 
-    <section id="posts" class="section">
+    <section id="youtube" class="section alt">
+      <div class="wrap">
+        <h2>Latest videos</h2>
+        <p>Python Decoder on YouTube (@pythondecoder101): tutorials from basic data types and control flow to web development and machine learning, for beginners and experienced programmers.</p>
+        <div class="video">
+          <!-- Channel uploads playlist: always shows the newest videos. -->
+          <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUPZkusaUv8NhcoBJDma4m1g"
+                  title="Latest videos from Python Decoder on YouTube" loading="lazy"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <a class="btn primary" href="https://www.youtube.com/@pythondecoder101">Visit the channel</a>
+      </div>
+    </section>
+
+    <section id="open-source" class="section">
+      <div class="wrap">
+        <h2>Built in the open</h2>
+        <p>Apps and tools from <a href="https://github.com/willowvibe">willowvibe on GitHub</a>. Contributions are welcome.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>ObservaKit <span class="tag">Python</span></h3>
+            <p>Self-hosted data observability and FinOps starter kit: pipeline audits, data freshness and quality checks, and cloud cost monitoring with Docker Compose, dbt, Airflow and Grafana.</p>
+            <p class="links"><a href="https://github.com/willowvibe/ObservaKit">Code</a></p>
+          </article>
+          <article class="card">
+            <h3>PipelineProbe <span class="tag">Python</span></h3>
+            <p>Instant, read-only audit reports for Airflow, dbt and modern data warehouses.</p>
+            <p class="links"><a href="https://github.com/willowvibe/pipelineprobe">Code</a> · <a href="https://willowvibe.github.io/pipelineprobe/">Live demo</a></p>
+          </article>
+          <article class="card">
+            <h3>RAG Docs Chatbot <span class="tag">Python</span></h3>
+            <p>Ask your documents and get cited answers, with an evaluation score you can reproduce.</p>
+            <p class="links"><a href="https://github.com/willowvibe/rag-docs-chatbot">Code</a> · <a href="https://rag-docs-chatbot-three.vercel.app">Live demo</a></p>
+          </article>
+          <article class="card">
+            <h3>Data Pipeline Template <span class="tag">Python</span></h3>
+            <p>A Copier template to start a client data project in a day: Open-Meteo ingestion, dbt with tests, DuckDB or Postgres, optional Airflow and CI.</p>
+            <p class="links"><a href="https://github.com/willowvibe/data-pipeline-template">Code</a></p>
+          </article>
+          <article class="card">
+            <h3>PLM BOM Pipeline <span class="tag">Python</span></h3>
+            <p>Synthetic PLM data pipeline: parts, multi-level BOMs and change control into tested dbt analytics on DuckDB.</p>
+            <p class="links"><a href="https://github.com/willowvibe/plm-bom-pipeline">Code</a> · <a href="https://willowvibe.github.io/plm-bom-pipeline/">Live demo</a></p>
+          </article>
+          <article class="card">
+            <h3>VastuPlan 2D <span class="tag">TypeScript</span></h3>
+            <p>An interactive web app to create, visualize and analyze floor plans based on Vastu Shastra principles.</p>
+            <p class="links"><a href="https://github.com/willowvibe/Home-vastu-plan">Code</a> · <a href="https://home-vastu-plan.vercel.app">Live demo</a></p>
+          </article>
+          <article class="card">
+            <h3>LiveCap <span class="tag">TypeScript</span></h3>
+            <p>A browser-based recorder.</p>
+            <p class="links"><a href="https://github.com/willowvibe/LiveCap">Code</a></p>
+          </article>
+          <article class="card">
+            <h3>Tools Container <span class="tag">Python</span></h3>
+            <p>Multi-purpose tools, mostly scripted in Python.</p>
+            <p class="links"><a href="https://github.com/willowvibe/toolscontainer">Code</a></p>
+          </article>
+          <article class="card">
+            <h3>Online IDE </h3>
+            <p>An experiment in an online IDE for faster Python execution.</p>
+            <p class="links"><a href="https://github.com/willowvibe/online-ide">Code</a></p>
+          </article>
+          <article class="card">
+            <h3>Scrapy Bot </h3>
+            <p>A bot built with Scrapy and a simple Flask front end.</p>
+            <p class="links"><a href="https://github.com/willowvibe/scrapy-bot">Code</a></p>
+          </article>
+          <article class="card">
+            <h3>CosmicId <span class="tag">Kotlin</span></h3>
+            <p>An Android app for age reveal.</p>
+            <p class="links"><a href="https://github.com/willowvibe/CosmicId">Code</a></p>
+          </article>
+        </div>
+        <p class="more"><a href="https://github.com/willowvibe">See all repositories on GitHub</a></p>
+      </div>
+    </section>
+
+    <section id="posts" class="section alt">
       <div class="wrap">
         <h2>Latest posts</h2>
         <!-- Add posts here: copy the <li> below for each new article. -->
@@ -44,19 +124,11 @@
       </div>
     </section>
 
-    <section id="youtube" class="section alt">
-      <div class="wrap">
-        <h2>On YouTube: pythondecoder101</h2>
-        <p>Video walkthroughs of Python concepts, tips and small projects.</p>
-        <!-- TODO: replace href="#" with the channel's real URL. -->
-        <a class="btn primary" href="#" data-todo="youtube-channel-url">Visit the pythondecoder101 channel</a>
-      </div>
-    </section>
 
     <section id="about" class="section">
       <div class="wrap">
         <h2>About</h2>
-        <p>Python Decoder started as a blog for people learning Python. It is now a small home for written guides and videos that explain how things work, not only what to type.</p>
+        <p>Python Decoder is run by Harish, a Python developer. It started as a blog for people learning Python and now brings together the YouTube channel, written guides and the open-source projects built under willowvibe.</p>
       </div>
     </section>
   </main>
