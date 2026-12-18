@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Cut Claude Code&#x27;s Context From 93K to 32K Tokens. The Bill Didn&#x27;t Move. #shorts · Python Decoder</title>
+<meta name="description" content="I expected /clear to save money. In my runs it didn&#x27;t.
+
+The test: Claude Code reads a 1,290-line log to find why a nightly job failed, then I ask for one small,">
+<link rel="canonical" href="https://pythondecoder.com/videos/Iem-zEzsvfU/">
+<meta property="og:title" content="I Cut Claude Code&#x27;s Context From 93K to 32K Tokens. The Bill Didn&#x27;t Move. #shorts · Python Decoder">
+<meta property="og:description" content="I expected /clear to save money. In my runs it didn&#x27;t.
+
+The test: Claude Code reads a 1,290-line log to find why a nightly job failed, then I ask for one small,">
+<meta property="og:url" content="https://pythondecoder.com/videos/Iem-zEzsvfU/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "I Cut Claude Code's Context From 93K to 32K Tokens. The Bill Didn't Move. #shorts", "description": "I expected /clear to save money. In my runs it didn't.\n\nThe test: Claude Code reads a 1,290-line log to find why a nightly job failed, then I ask for one small, unrelated change (a Celsius-to-Kelvin helper with a test).\n- Keep going in the same session: the small change starts with 92,960 tokens in context and cost $0.116.\n- /clear first: it starts with 32,096 tokens and cost $0.120.\nWith a short investigation (+2.8K tokens), /clear made the next task cost 49% more ($0.074 vs $0.110).\n\nWhy: Clau", "thumbnailUrl": "https://i.ytimg.com/vi/Iem-zEzsvfU/hqdefault.jpg", "uploadDate": "2026-12-04T13:00:11+00:00", "embedUrl": "https://www.youtube.com/embed/Iem-zEzsvfU"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/videos/" class="active">videos</a>
+      <a href="/projects/">projects</a>
+      <a href="/#about">about</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><a href="/videos/">videos</a> / 4 Dec 2026</p>
+  <h1 class="vtitle">I Cut Claude Code&#x27;s Context From 93K to 32K Tokens. The Bill Didn&#x27;t Move. #shorts</h1>
+  <div class="embed tall"><iframe src="https://www.youtube-nocookie.com/embed/Iem-zEzsvfU" title="I Cut Claude Code&#x27;s Context From 93K to 32K Tokens. The Bill Didn&#x27;t Move. #shorts" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="actions"><a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">▶ Subscribe</a><a class="btn" href="https://www.youtube.com/watch?v=Iem-zEzsvfU">Watch on YouTube</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <h2>Code for this video</h2>
+  <p class="dim">No code is linked for this video yet. Browse the projects on <a href="https://github.com/willowvibe">GitHub</a>.</p>
+  <h2>Notes</h2>
+  <div class="desc">I expected /clear to save money. In my runs it didn&#x27;t.<br>
+<br>
+The test: Claude Code reads a 1,290-line log to find why a nightly job failed, then I ask for one small, unrelated change (a Celsius-to-Kelvin helper with a test).<br>
+- Keep going in the same session: the small change starts with 92,960 tokens in context and cost $0.116.<br>
+- /clear first: it starts with 32,096 tokens and cost $0.120.<br>
+With a short investigation (+2.8K tokens), /clear made the next task cost 49% more ($0.074 vs $0.110).<br>
+<br>
+Why: Claude Code caches the conversation it has already sent, and re-reading the cache is cheap. /clear throws the cache away, and writing it again costs more than reading it.<br>
+What /clear is for: room. When the context window fills up, Claude Code compacts it into a summary and details get lost. Clear between unrelated tasks; just don&#x27;t expect it to cut the next bill. Over a long session the old context is re-read on every turn, so the picture can change.<br>
+<br>
+One run each, Claude Code 2.1.333 with Opus 5.5, costs as reported by Claude Code (API-equivalent). Your numbers will differ.<br>
+<br>
+Claude Code in 60s: one practical Claude Code tip per Short. #3 next: your first Claude Code skill.<br>
+<br>
+#claudecode #aicoding #python #shorts</div>
+  <h2>More videos</h2><div class="vgrid"><a class="vcard" href="/videos/afpSpDeHI-4/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/afpSpDeHI-4/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts</h3><p>18 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard" href="/videos/vWPLZhcTZSI/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/vWPLZhcTZSI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts</h3><p>15 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard" href="/videos/_kHwgFG5Ce8/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/_kHwgFG5Ce8/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Stop Using pip: uv in 5 Minutes (2026 Setup)</h3><p>12 Dec 2026 </p></div>
+</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

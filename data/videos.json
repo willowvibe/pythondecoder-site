@@ -1,1 +1,107 @@
-[]
+[
+  {
+    "id": "afpSpDeHI-4",
+    "title": "Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts",
+    "published": "2026-12-18T13:00:13+00:00",
+    "description": "20 small Python files, 36 functions, no docstrings. One bash loop running Claude Code headless (claude -p), one call per file:\n\"Add a one-line docstring to every function in $f. Edit only that file.\" with Haiku and only the Read and Edit tools.\n\n- 4 at a time (xargs -P 4): 36.4 seconds, $0.054.\n- One at a time: 135.6 s and 140.8 s (two runs), $0.052 and $0.053.\nEvery run: 36/36 functions documented, tests still pass, +36 lines / -0, 20 files changed, all inside shop/.\n\nBut read the diff: my shop counts paise, and Claude wrote \"rounded to cents\" three times, in every run.\n\nClaude Code 2.1.333, Haiku 5.5; costs as Claude Code reports them (API-equivalent). A small demo repo, not a benchmark. Your numbers will differ.\n\nClaude Code in 60s: one practical Claude Code tip per Short. #5 next: plan mode before a big change.",
+    "short": true
+  },
+  {
+    "id": "vWPLZhcTZSI",
+    "title": "Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts",
+    "published": "2026-12-15T13:00:24+00:00",
+    "description": "Same pure-Python script on Python 3.12 and 3.15, 5 pairs of runs: 2.93 s vs 2.56 s, 13% less time. 3.15 was quicker in every pair.\n- Time saved per task: function calls 33%, objects 34%, dict counting 15%, sorting 5%.\n- Float maths (an n-body loop): no change at all.\n\nInstalling 3.15 next to my 3.12 project: uv python install 3.15, 4.1 to 4.7 seconds in 3 cold tries, download included.\nThe project stays pinned to 3.12 (.python-version). The new lazy import runs on 3.15 and is a syntax error on 3.12.\n\nOne trap: inside a project, uv run --python 3.15 deletes the project's .venv and rebuilds it on 3.15 (and the next plain uv run rebuilds it again on 3.12). Add --isolated (or use --no-project) and the project's .venv is never touched.\n\nMy laptop (Ryzen 7 7735HS), uv 0.13.10, uv's own builds of CPython 3.12.16 and 3.15.2 (defaults: JIT off, GIL on). One small script, not a benchmark. Your numbers will differ.\n\nPython, decoded: one practical Python tool per Short. Next: Polars against pandas on the same CSV.\n\n#python #uv #python315 #shorts",
+    "short": true
+  },
+  {
+    "id": "_kHwgFG5Ce8",
+    "title": "Stop Using pip: uv in 5 Minutes (2026 Setup)",
+    "published": "2026-12-12T13:00:26+00:00",
+    "description": "uv replaces pip, venv, pyenv and pipx with one fast tool. I set it up from scratch the 2026 way, and every output on screen is from a real run (uv 0.13.9, Python 3.15.2): installing the same six packages took pip about 19 seconds, uv about 5, and uv with a warm cache 0.05 seconds. If you learned uv from an older tutorial: since uv 0.12, uv init creates a src/ package with a build system, not a single main.py.\n\n⏱️ Chapters\n0:00 Intro\n0:04 The race: pip vs uv\n0:38 1. Install uv\n1:01 2. Install any Python version\n1:35 3. uv init (what changed)\n2:01 4. uv add + uv.lock\n2:36 5. uv run and uv sync\n3:02 6. Single-file scripts (PEP 723)\n3:35 7. Tools: uv tool install and uvx\n3:56 8. Move an old requirements.txt project\n4:20 9. VS Code + recap\n\n💻 Commands from the video\ncurl -LsSf https://astral.sh/uv/install.sh | sh        (macOS / Linux)\npowershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"   (Windows)\nuv python install 3.13\nuv init weather\nuv add requests rich\nuv run weather\nuv sync\nuv add --script hello_rich.py rich\nuv tool install ruff\nuvx ruff check messy.py\nuv add -r requirements.txt\nuv pip install -r requirements.txt\n\n📚 Official sources\nuv docs: https://docs.astral.sh/uv/\nInstalling uv: https://docs.astral.sh/uv/getting-started/installation/\nCreating projects (uv init): https://docs.astral.sh/uv/concepts/projects/init/\nPEP 723 (inline script metadata): https://peps.python.org/pep-0723/\n\nTimings are real runs on one Linux machine (pip 24.0 on Python 3.12, empty caches); your numbers will differ.\n\nPrevious video: Python 3.15 Is Out: 6 Features You'll Actually Use. Next video: build your first MCP server in Python with uv. Subscribe so you don't miss it.\n\n#python #uv #programming",
+    "short": false
+  },
+  {
+    "id": "F8Au0VihNOw",
+    "title": "Claude Got My Discount Function Wrong. One File Fixed It. #shorts",
+    "published": "2026-12-11T13:00:01+00:00",
+    "description": "Claude Code wrote me a discount function. It returned 16.9915. I wanted 16.99.\n\nThe test: a tiny Python pricing app. One task - write a discount function and a test. Same prompt, same repo, two runs. The only difference was one extra file in the project.\n- Without it: Claude used plain floats. 16.9915 instead of 16.99, and 5 of my 5 money cases came out wrong (0.025 instead of 0.03, 66.9932... instead of 66.99). 0 of 4 house rules followed.\n- With it: Decimal, rounded half up to the cent. 16.99 exactly. 4 of 4 house rules followed, 0 of 5 money cases wrong.\n\nThat extra file is a Claude Code skill: one folder, one SKILL.md, with a name and a description that tells Claude when to use it and the rules to follow. Claude loaded it by itself - the prompt never mentioned it.\n\nThe skill cost 11% more per run ($0.121 vs $0.134) and bought four correct rules. Money is Decimal, never float. Round half up, not round(). Type hints on every public function. Fail loudly on bad input.\n\nTwo run pairs, Claude Code 2.1.333 with Opus 5.5, costs as reported by Claude Code (API-equivalent). Your numbers will differ.\n\nClaude Code in 60s: one practical Claude Code tip per Short. #4 next: a hook that stops Claude committing secrets.\n\n#claudecode #aicoding #python #shorts",
+    "short": true
+  },
+  {
+    "id": "5S3seFy86co",
+    "title": "DuckDB vs pandas on a 1 GB CSV: Nearly 2× Faster, ~¼ the RAM, Same Answer #shorts",
+    "published": "2026-12-08T13:00:03+00:00",
+    "description": "Same 1 GB CSV (17 million orders), same question (revenue per city, top 10), 10 runs each on a quiet laptop.\n\n- DuckDB: 0.51 to 0.55 seconds, 0.70 to 0.86 GB of RAM. One SQL query straight on the CSV, no database server.\n- pandas (read_csv + groupby): 0.92 to 0.96 seconds, 3.12 GB of RAM in every run.\nBoth gave the same top 10, down to the paisa.\n\nMy first runs, on a busy laptop, were about 9 to 16 times slower (pandas 8.6 to 15.4 s, DuckDB 4.8 to 5.7 s). pandas' memory didn't change at all: 3.12 GB, busy or quiet. Timings are fragile; memory isn't.\n\nThe pandas fixes, each tested alone: usecols (only 2 columns) cut RAM to 0.95 GB but took 1.81 to 1.83 s (nearly twice as slow). engine=\"pyarrow\" took 1.67 to 3.17 s and 3.3 to 3.7 GB.\n\nRyzen 7 7735HS, file already in the page cache, import time not counted. duckdb 2.0.1, pandas 3.1.2 with pyarrow 26.0.1, Python 3.15. Your numbers will differ.\n\nPython, decoded: one practical Python tool per Short. Next: Python 3.15 next to 3.12, with uv.\n\n#python #duckdb #pandas #dataengineering #shorts",
+    "short": true
+  },
+  {
+    "id": "R6XMc_unOYA",
+    "title": "Build an MCP Server in Python for Claude Code (FastMCP Tutorial)",
+    "published": "2026-12-05T13:00:30+00:00",
+    "description": "MCP (Model Context Protocol) lets AI apps like Claude, VS Code and Cursor call your own code. I build a real MCP server in Python with FastMCP 4: two tools (search my notes, convert units), tested without any AI, connected to Claude Code, and locked down so it can't leak your secrets. Then a real use case: an MCP server that lets Claude answer business questions from a shop database in plain English, with two locks so it can never write. Every output on screen is from a real run (FastMCP 4.2.6, MCP SDK 2.3.0, uv 0.13.9, Python 3.15.2).\n\n⏱️ Chapters\n0:00 Intro\n0:04 An AI using my own code\n0:31 What MCP is (USB-C for AI)\n0:52 1. Setup with uv\n1:13 2. Tool 1: search_notes\n1:46 3. Tool 2: convert_units\n1:59 4. Test without AI (fastmcp list / call)\n2:22 5. Connect it to an AI app\n2:50 6. Never expose this (path traversal)\n3:32 Use case: talk to your database\n4:28 Claude writes the SQL itself\n5:11 Try to delete: two locks\n5:37 The pattern for any real MCP server\n6:08 Recap\n\n💻 Commands from the video\nuv add --script server.py fastmcp\nuv run server.py\nfastmcp list server.py\nfastmcp call server.py search_notes query=goa\nfastmcp call server.py convert_units value=650 unit=km\nfastmcp install mcp-json server.py      (or: install claude-code / claude-desktop / cursor)\nfastmcp call db_server.py list_tables\nfastmcp call db_server.py run_query sql=\"SELECT COUNT(*) AS orders FROM orders\"\nTip: in FastMCP 4 the fastmcp command comes from the fastmcp-slim package: uv tool install fastmcp-slim --with fastmcp\n\n🔒 Security rules from the video\nNever expose a tool that runs shell commands or takes a raw path. Resolve paths and refuse anything outside the folder you allow. Keep tools read-only unless they must write. Keep secrets out of reach.\nFor databases: two locks. Your tool accepts only SELECT, and the database file is opened read-only (sqlite3.connect(\"file:shop.db?mode=ro\", uri=True)), so even a query that slips past your check can't write. The shop data in the video is fictional demo data.\n\n📚 Official sources\nWhat is MCP: https://modelcontextprotocol.io/docs/getting-started/intro\nFastMCP docs: https://gofastmcp.com\nFastMCP tools: https://gofastmcp.com/servers/tools\nuv: https://docs.astral.sh/uv/\n\nPrevious videos: Python 3.15 Is Out · Stop Using pip: uv in 5 Minutes. What tool would you give your AI first? Tell me in the comments, and subscribe for more modern Python.\n\n#python #mcp #ai",
+    "short": false
+  },
+  {
+    "id": "Iem-zEzsvfU",
+    "title": "I Cut Claude Code's Context From 93K to 32K Tokens. The Bill Didn't Move. #shorts",
+    "published": "2026-12-04T13:00:11+00:00",
+    "description": "I expected /clear to save money. In my runs it didn't.\n\nThe test: Claude Code reads a 1,290-line log to find why a nightly job failed, then I ask for one small, unrelated change (a Celsius-to-Kelvin helper with a test).\n- Keep going in the same session: the small change starts with 92,960 tokens in context and cost $0.116.\n- /clear first: it starts with 32,096 tokens and cost $0.120.\nWith a short investigation (+2.8K tokens), /clear made the next task cost 49% more ($0.074 vs $0.110).\n\nWhy: Claude Code caches the conversation it has already sent, and re-reading the cache is cheap. /clear throws the cache away, and writing it again costs more than reading it.\nWhat /clear is for: room. When the context window fills up, Claude Code compacts it into a summary and details get lost. Clear between unrelated tasks; just don't expect it to cut the next bill. Over a long session the old context is re-read on every turn, so the picture can change.\n\nOne run each, Claude Code 2.1.333 with Opus 5.5, costs as reported by Claude Code (API-equivalent). Your numbers will differ.\n\nClaude Code in 60s: one practical Claude Code tip per Short. #3 next: your first Claude Code skill.\n\n#claudecode #aicoding #python #shorts",
+    "short": true
+  },
+  {
+    "id": "gXimK1YgOB4",
+    "title": "This One Line Makes Claude Code 3× Faster and Saves 60% Tokens #shorts",
+    "published": "2026-12-02T13:00:35+00:00",
+    "description": "Same prompt, same repo, two real Claude Code sessions (\"Run the tests and tell me if they pass.\"), recorded as they ran:\n\nWithout CLAUDE.md: it ran plain pytest, 2 tests timed out (the API is only reachable on my office VPN), it read the code to find the offline switch and reran. 4 tool calls, \"Worked for 22s\".\nWith one line in CLAUDE.md: the right command first time. 1 tool call, 3 passed, \"Cogitated for 6s\".\n\nThe line:\n- Run tests offline: `WEATHER_OFFLINE=1 uv run pytest -q`\n\nClaude Code reads CLAUDE.md at the start of every session. Put your test command, build steps and anything Claude keeps getting wrong in it. /init writes a first draft. And /init wrote a CLAUDE.md for this repo that already says to set WEATHER_OFFLINE=1. One run each, on Claude Code 2.1.325: your times will differ, the detour is the point.\n\nClaude Code in 60s: one practical Claude Code tip per Short. #2 on Friday: stop burning context.\n\n#claudecode #aicoding #python #shorts",
+    "short": true
+  },
+  {
+    "id": "X12xq_1j7nI",
+    "title": "Python 3.15 Made My Script Start 4× Faster (One Keyword) #shorts",
+    "published": "2026-11-30T13:00:18+00:00",
+    "description": "Python 3.15 added a new keyword: lazy. Put it in front of an import and the module only loads when you first use it. Same code, same imports at the top of the file, and my CLI tool started in 87 ms instead of 355 ms (median of 30 runs on Python 3.15.2). Every number on screen is from a real run.\n\nlazy import json\npython3.15 -X lazy_imports=all your_script.py   (make every import lazy without touching the code)\n\nFull video, all 6 Python 3.15 features: https://youtu.be/zDa-6B-8f-s\nPEP 810 (explicit lazy imports): https://peps.python.org/pep-0810/\n\nPython, decoded: short explainers of what changed in modern Python.\n\n#python #python315 #shorts",
+    "short": true
+  },
+  {
+    "id": "zDa-6B-8f-s",
+    "title": "Python 3.15 Is Out: 6 Features You'll Actually Use",
+    "published": "2026-11-28T13:00:14+00:00",
+    "description": "Python 3.15 is out (3.15.2, October 2026) and it's more than speed tweaks. I tested six new features on the real release, so every output you see is from an actual run: lazy imports (startup went from 355 ms to 87 ms), frozendict, sentinel, unpacking in comprehensions, UTF-8 by default, and the new Tachyon sampling profiler.\n\n⏱️ Chapters\n0:00 Intro\n0:04 Python 3.15 is out\n0:27 Install Python 3.15 with uv\n0:49 1. Lazy imports (4× faster startup)\n1:33 2. frozendict\n2:10 3. sentinel\n2:44 4. Unpacking in comprehensions\n3:12 5. UTF-8 by default\n3:45 6. Tachyon sampling profiler\n4:40 Recap\n\n💻 Try it yourself\nuv python install 3.15\npython3.15 -m profiling.sampling run your_script.py\npython3.15 -m profiling.sampling run --flamegraph -o flame.html your_script.py\n\n📚 Official sources\nWhat's new in Python 3.15: https://docs.python.org/3.15/whatsnew/3.15.html\nDownload Python: https://www.python.org/downloads/\nPEP 810 (lazy imports): https://peps.python.org/pep-0810/\nPEP 814 (frozendict): https://peps.python.org/pep-0814/\nPEP 661 (sentinel): https://peps.python.org/pep-0661/\nPEP 798 (unpacking in comprehensions): https://peps.python.org/pep-0798/\nPEP 686 (UTF-8 by default): https://peps.python.org/pep-0686/\nPEP 799 (profiling package / Tachyon): https://peps.python.org/pep-0799/\nuv: https://docs.astral.sh/uv/\n\nTimings are medians of 30 runs (lazy imports) or single runs on one Linux machine; your numbers will differ a little.\n\nWhich feature will you use first? Tell me in the comments. Next video: uv from scratch, the fastest way to set up Python in 2026. Subscribe so you don't miss it.\n\nThe narration uses an AI voice and the presenter is an animated avatar; the code, outputs and screen recordings are real.\n\n#python #python315 #programming",
+    "short": false
+  },
+  {
+    "id": "NKB2pA5kC1U",
+    "title": "Python File Handling Tutorial: Read, Write, Append, and Delete Files",
+    "published": "2023-07-30T12:00:23+00:00",
+    "description": "Learn the basics of file handling in Python in this comprehensive tutorial. We cover how to read, write, append, and delete files in Python, with practical code examples to help you get started.\n\nIn this tutorial, we'll cover:\n\nTimecode:\n0:00 - Intro\n0:45 - How to read a file in Python, both entirely and line by line.\n2:35 - Writing to a file and creating new files.\n3:35 - Appending content to an existing file without overwriting the current content.\n4:00 - Deleting files safely by checking if the file exists before deletion.\n4:40 - The importance of closing files and how to automate this using the 'with' statement.\n\nThis tutorial is perfect for beginners looking to understand file handling in Python. By the end of this video, you'll be able to manipulate files in Python with confidence.\n\nRemember to like, share, and subscribe for more Python tutorials!\n\n#pythondecoder #code #programmingforbeginners #pycharm #python #pycharm #pythonforbeginners\n#PythonProgramming #ProgrammingForBeginners #LearnPython #PythonBasics\n#CodingTutorial #PythonCommunity #PythonForEveryone #PythonJourney #PythonLanguage #PythonTutorial.",
+    "short": false
+  },
+  {
+    "id": "cM6eYYy-4i8",
+    "title": "Mastering Lambda Functions in Python: Map, Filter, Reduce",
+    "published": "2023-07-22T12:15:04+00:00",
+    "description": "Take your Python skills to the next level with our in-depth tutorial on Lambda functions, featuring key Python concepts such as Map, Filter, and Reduce. We start with the basics of Lambda functions, then dive into practical examples and use-cases, showing how they can be used with Python's built-in functions like Map, Filter, and Reduce. This tutorial is perfect for those who have a basic understanding of Python and want to improve their data manipulation skills.\n\ngit repo with the above code : https://github.com/add-code/coder_corner/blob/main/Basics%20of%20Functions/lambda_map_filter_reduce.py\n\nTopics covered:\n\n0:00 - Introduction to Lambda Functions\n0:30 - Lambda Functions with One Argument\n1:07 - Lambda Functions with Multiple Arguments\n1:44 - Using Lambda Functions in List Comprehensions\n2:55 - Lambda Functions with Map\n3:51 - Lambda Functions with Filter\n4:37 - Lambda Functions with Reduce\n\nJoin us as we explore the power and flexibility of Lambda functions in Python. By the end of this tutorial, you'll be able to write more efficient and concise Python code. Happy coding!\n\n#codercorner #code #programmingforbeginners #pycharm #python #pycharm #pythonforbeginners\n#PythonProgramming #ProgrammingForBeginners #LearnPython #PythonBasics\n#CodingTutorial #PythonCommunity #PythonForEveryone #PythonJourney #PythonLanguage #PythonTutorial.",
+    "short": false
+  },
+  {
+    "id": "SNfkegekL2I",
+    "title": "Python Error Handling: Mastering Try/Except Blocks",
+    "published": "2023-06-11T13:00:19+00:00",
+    "description": "In this tutorial, we dive deep into Python's error handling mechanism. We'll explore common Python errors such as ZeroDivisionError, ValueError, IndexError, KeyError, NameError, and TypeError. Not only will we understand what these errors mean, but we'll also learn how to handle them using try/except blocks. By the end of this video, you'll be able to write more robust, error-resistant Python code. Don't forget to like, share, and subscribe for more Python tutorials!\n\nGitHub repo with above code : https://shorturl.at/mqIX8\nhttps://github.com/add-code/coder_corner.git\n\nPlease do comment below for queries\nreddit : https://www.reddit.com/r/coder_corner\n\n#codercorner #code #programmingforbeginners #pycharm #python #pycharm #pythonforbeginners #PythonProgramming #ProgrammingForBeginners #LearnPython #PythonBasics #CodingTutorial #PythonCommunity #PythonForEveryone #PythonJourney #PythonLanguage #PythonTutorial.",
+    "short": false
+  },
+  {
+    "id": "1VAHeutyK1w",
+    "title": "Mastering Python Functions: A Comprehensive Guide",
+    "published": "2023-06-04T13:15:00+00:00",
+    "description": "Unlock the power of Python functions with our comprehensive tutorial. We start from the basics, explaining what a function is and how to define and call functions in Python. We then delve into more advanced topics such as default and arbitrary arguments, and the elegance of lambda functions. Whether you're a beginner just starting out with Python, or an intermediate user looking to solidify your understanding of functions, this tutorial has something for you.\n\nGitHub repo with above code : https://shorturl.at/mqIX8\nhttps://github.com/add-code/coder_corner.git\n\nTopics covered:\nTimecode:\n0:00 - Intro\n0:18 - What is a Function?\n0:50 - How to define a function in Python?\n3:00 - How to call a function in Python?\n4:38 - Understanding Default Arguments\n5:35 - Working with Arbitrary Arguments\n7:10 - The Power of Lambda Functions\n\nPlease do comment below for queries\nreddit : https://www.reddit.com/r/coder_corner\n\n\n#codercorner #code #programmingforbeginners #pycharm #python #pycharm #pythonforbeginners\n#PythonProgramming #ProgrammingForBeginners #LearnPython #PythonBasics\n#CodingTutorial #PythonCommunity #PythonForEveryone #PythonJourney #PythonLanguage #PythonTutorial.",
+    "short": false
+  },
+  {
+    "id": "9-sOog4U15w",
+    "title": "Master Python Data Structures: A Comprehensive Guide for Beginners",
+    "published": "2023-04-30T12:30:04+00:00",
+    "description": "Unlock the power of Python with this in-depth tutorial on data structures! 🐍 From lists to dictionaries, sets, and tuples, we'll break down each type, explain their usage, and provide real-world examples to help you level up your coding skills. Perfect for beginners and intermediate developers alike. Learn, explore, and excel with Python data structures today! #datastructures  #codingtutorial \n\n#codercorner #code #programmingforbeginners #pycharm #python #pycharm #pythonforbeginners\n#PythonProgramming #ProgrammingForBeginners #LearnPython #PythonBasics\n#CodingTutorial #PythonCommunity #PythonForEveryone #PythonJourney #PythonLanguage #PythonTutorial.",
+    "short": false
+  }
+]

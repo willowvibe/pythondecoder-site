@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop Using pip: uv in 5 Minutes (2026 Setup) · Python Decoder</title>
+<meta name="description" content="uv replaces pip, venv, pyenv and pipx with one fast tool. I set it up from scratch the 2026 way, and every output on screen is from a real run (uv 0.13.9, Pytho">
+<link rel="canonical" href="https://pythondecoder.com/videos/_kHwgFG5Ce8/">
+<meta property="og:title" content="Stop Using pip: uv in 5 Minutes (2026 Setup) · Python Decoder">
+<meta property="og:description" content="uv replaces pip, venv, pyenv and pipx with one fast tool. I set it up from scratch the 2026 way, and every output on screen is from a real run (uv 0.13.9, Pytho">
+<meta property="og:url" content="https://pythondecoder.com/videos/_kHwgFG5Ce8/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Stop Using pip: uv in 5 Minutes (2026 Setup)", "description": "uv replaces pip, venv, pyenv and pipx with one fast tool. I set it up from scratch the 2026 way, and every output on screen is from a real run (uv 0.13.9, Python 3.15.2): installing the same six packages took pip about 19 seconds, uv about 5, and uv with a warm cache 0.05 seconds. If you learned uv from an older tutorial: since uv 0.12, uv init creates a src/ package with a build system, not a single main.py.\n\n\u23f1\ufe0f Chapters\n0:00 Intro\n0:04 The race: pip vs uv\n0:38 1. Install uv\n1:01 2. Install any", "thumbnailUrl": "https://i.ytimg.com/vi/_kHwgFG5Ce8/hqdefault.jpg", "uploadDate": "2026-12-12T13:00:26+00:00", "embedUrl": "https://www.youtube.com/embed/_kHwgFG5Ce8"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/videos/" class="active">videos</a>
+      <a href="/projects/">projects</a>
+      <a href="/#about">about</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><a href="/videos/">videos</a> / 12 Dec 2026</p>
+  <h1 class="vtitle">Stop Using pip: uv in 5 Minutes (2026 Setup)</h1>
+  <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/_kHwgFG5Ce8" title="Stop Using pip: uv in 5 Minutes (2026 Setup)" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="actions"><a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">▶ Subscribe</a><a class="btn" href="https://www.youtube.com/watch?v=_kHwgFG5Ce8">Watch on YouTube</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <h2>Code for this video</h2>
+  <p class="dim">No code is linked for this video yet. Browse the projects on <a href="https://github.com/willowvibe">GitHub</a>.</p>
+  <h2>Notes</h2>
+  <div class="desc">uv replaces pip, venv, pyenv and pipx with one fast tool. I set it up from scratch the 2026 way, and every output on screen is from a real run (uv 0.13.9, Python 3.15.2): installing the same six packages took pip about 19 seconds, uv about 5, and uv with a warm cache 0.05 seconds. If you learned uv from an older tutorial: since uv 0.12, uv init creates a src/ package with a build system, not a single main.py.<br>
+<br>
+⏱️ Chapters<br>
+0:00 Intro<br>
+0:04 The race: pip vs uv<br>
+0:38 1. Install uv<br>
+1:01 2. Install any Python version<br>
+1:35 3. uv init (what changed)<br>
+2:01 4. uv add + uv.lock<br>
+2:36 5. uv run and uv sync<br>
+3:02 6. Single-file scripts (PEP 723)<br>
+3:35 7. Tools: uv tool install and uvx<br>
+3:56 8. Move an old requirements.txt project<br>
+4:20 9. VS Code + recap<br>
+<br>
+💻 Commands from the video<br>
+curl -LsSf <a href="https://astral.sh/uv/install.sh" rel="nofollow noopener">https://astral.sh/uv/install.sh</a> | sh        (macOS / Linux)<br>
+powershell -ExecutionPolicy ByPass -c &quot;irm <a href="https://astral.sh/uv/install.ps1" rel="nofollow noopener">https://astral.sh/uv/install.ps1</a> | iex&quot;   (Windows)<br>
+uv python install 3.13<br>
+uv init weather<br>
+uv add requests rich<br>
+uv run weather<br>
+uv sync<br>
+uv add --script hello_rich.py rich<br>
+uv tool install ruff<br>
+uvx ruff check messy.py<br>
+uv add -r requirements.txt<br>
+uv pip install -r requirements.txt<br>
+<br>
+📚 Official sources<br>
+uv docs: <a href="https://docs.astral.sh/uv/" rel="nofollow noopener">https://docs.astral.sh/uv/</a><br>
+Installing uv: <a href="https://docs.astral.sh/uv/getting-started/installation/" rel="nofollow noopener">https://docs.astral.sh/uv/getting-started/installation/</a><br>
+Creating projects (uv init): <a href="https://docs.astral.sh/uv/concepts/projects/init/" rel="nofollow noopener">https://docs.astral.sh/uv/concepts/projects/init/</a><br>
+PEP 723 (inline script metadata): <a href="https://peps.python.org/pep-0723/" rel="nofollow noopener">https://peps.python.org/pep-0723/</a><br>
+<br>
+Timings are real runs on one Linux machine (pip 24.0 on Python 3.12, empty caches); your numbers will differ.<br>
+<br>
+Previous video: Python 3.15 Is Out: 6 Features You&#x27;ll Actually Use. Next video: build your first MCP server in Python with uv. Subscribe so you don&#x27;t miss it.<br>
+<br>
+#python #uv #programming</div>
+  <h2>More videos</h2><div class="vgrid"><a class="vcard" href="/videos/afpSpDeHI-4/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/afpSpDeHI-4/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts</h3><p>18 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard" href="/videos/vWPLZhcTZSI/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/vWPLZhcTZSI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts</h3><p>15 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard" href="/videos/F8Au0VihNOw/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/F8Au0VihNOw/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Claude Got My Discount Function Wrong. One File Fixed It. #shorts</h3><p>11 Dec 2026 <span class="chip">short</span></p></div>
+</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

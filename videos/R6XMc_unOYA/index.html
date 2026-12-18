@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an MCP Server in Python for Claude Code (FastMCP Tutorial) · Python Decoder</title>
+<meta name="description" content="MCP (Model Context Protocol) lets AI apps like Claude, VS Code and Cursor call your own code. I build a real MCP server in Python with FastMCP 4: two tools (sea">
+<link rel="canonical" href="https://pythondecoder.com/videos/R6XMc_unOYA/">
+<meta property="og:title" content="Build an MCP Server in Python for Claude Code (FastMCP Tutorial) · Python Decoder">
+<meta property="og:description" content="MCP (Model Context Protocol) lets AI apps like Claude, VS Code and Cursor call your own code. I build a real MCP server in Python with FastMCP 4: two tools (sea">
+<meta property="og:url" content="https://pythondecoder.com/videos/R6XMc_unOYA/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Build an MCP Server in Python for Claude Code (FastMCP Tutorial)", "description": "MCP (Model Context Protocol) lets AI apps like Claude, VS Code and Cursor call your own code. I build a real MCP server in Python with FastMCP 4: two tools (search my notes, convert units), tested without any AI, connected to Claude Code, and locked down so it can't leak your secrets. Then a real use case: an MCP server that lets Claude answer business questions from a shop database in plain English, with two locks so it can never write. Every output on screen is from a real run (FastMCP 4.2.6, ", "thumbnailUrl": "https://i.ytimg.com/vi/R6XMc_unOYA/hqdefault.jpg", "uploadDate": "2026-12-05T13:00:30+00:00", "embedUrl": "https://www.youtube.com/embed/R6XMc_unOYA"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/videos/" class="active">videos</a>
+      <a href="/projects/">projects</a>
+      <a href="/#about">about</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><a href="/videos/">videos</a> / 5 Dec 2026</p>
+  <h1 class="vtitle">Build an MCP Server in Python for Claude Code (FastMCP Tutorial)</h1>
+  <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/R6XMc_unOYA" title="Build an MCP Server in Python for Claude Code (FastMCP Tutorial)" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="actions"><a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">▶ Subscribe</a><a class="btn" href="https://www.youtube.com/watch?v=R6XMc_unOYA">Watch on YouTube</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <h2>Code for this video</h2>
+  <p class="dim">No code is linked for this video yet. Browse the projects on <a href="https://github.com/willowvibe">GitHub</a>.</p>
+  <h2>Notes</h2>
+  <div class="desc">MCP (Model Context Protocol) lets AI apps like Claude, VS Code and Cursor call your own code. I build a real MCP server in Python with FastMCP 4: two tools (search my notes, convert units), tested without any AI, connected to Claude Code, and locked down so it can&#x27;t leak your secrets. Then a real use case: an MCP server that lets Claude answer business questions from a shop database in plain English, with two locks so it can never write. Every output on screen is from a real run (FastMCP 4.2.6, MCP SDK 2.3.0, uv 0.13.9, Python 3.15.2).<br>
+<br>
+⏱️ Chapters<br>
+0:00 Intro<br>
+0:04 An AI using my own code<br>
+0:31 What MCP is (USB-C for AI)<br>
+0:52 1. Setup with uv<br>
+1:13 2. Tool 1: search_notes<br>
+1:46 3. Tool 2: convert_units<br>
+1:59 4. Test without AI (fastmcp list / call)<br>
+2:22 5. Connect it to an AI app<br>
+2:50 6. Never expose this (path traversal)<br>
+3:32 Use case: talk to your database<br>
+4:28 Claude writes the SQL itself<br>
+5:11 Try to delete: two locks<br>
+5:37 The pattern for any real MCP server<br>
+6:08 Recap<br>
+<br>
+💻 Commands from the video<br>
+uv add --script server.py fastmcp<br>
+uv run server.py<br>
+fastmcp list server.py<br>
+fastmcp call server.py search_notes query=goa<br>
+fastmcp call server.py convert_units value=650 unit=km<br>
+fastmcp install mcp-json server.py      (or: install claude-code / claude-desktop / cursor)<br>
+fastmcp call db_server.py list_tables<br>
+fastmcp call db_server.py run_query sql=&quot;SELECT COUNT(*) AS orders FROM orders&quot;<br>
+Tip: in FastMCP 4 the fastmcp command comes from the fastmcp-slim package: uv tool install fastmcp-slim --with fastmcp<br>
+<br>
+🔒 Security rules from the video<br>
+Never expose a tool that runs shell commands or takes a raw path. Resolve paths and refuse anything outside the folder you allow. Keep tools read-only unless they must write. Keep secrets out of reach.<br>
+For databases: two locks. Your tool accepts only SELECT, and the database file is opened read-only (sqlite3.connect(&quot;file:shop.db?mode=ro&quot;, uri=True)), so even a query that slips past your check can&#x27;t write. The shop data in the video is fictional demo data.<br>
+<br>
+📚 Official sources<br>
+What is MCP: <a href="https://modelcontextprotocol.io/docs/getting-started/intro" rel="nofollow noopener">https://modelcontextprotocol.io/docs/getting-started/intro</a><br>
+FastMCP docs: <a href="https://gofastmcp.com" rel="nofollow noopener">https://gofastmcp.com</a><br>
+FastMCP tools: <a href="https://gofastmcp.com/servers/tools" rel="nofollow noopener">https://gofastmcp.com/servers/tools</a><br>
+uv: <a href="https://docs.astral.sh/uv/" rel="nofollow noopener">https://docs.astral.sh/uv/</a><br>
+<br>
+Previous videos: Python 3.15 Is Out · Stop Using pip: uv in 5 Minutes. What tool would you give your AI first? Tell me in the comments, and subscribe for more modern Python.<br>
+<br>
+#python #mcp #ai</div>
+  <h2>More videos</h2><div class="vgrid"><a class="vcard" href="/videos/afpSpDeHI-4/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/afpSpDeHI-4/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts</h3><p>18 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard" href="/videos/vWPLZhcTZSI/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/vWPLZhcTZSI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts</h3><p>15 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard" href="/videos/_kHwgFG5Ce8/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/_kHwgFG5Ce8/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Stop Using pip: uv in 5 Minutes (2026 Setup)</h3><p>12 Dec 2026 </p></div>
+</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
