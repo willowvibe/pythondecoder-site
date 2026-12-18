@@ -1,7 +1,8 @@
 {
-  "_note": "Fill these in to show them on the site. Empty values are left off the pages.",
+  "_note": "Fill these in to show them on the site. Empty values are left off the pages. cloudflare_analytics_token is the site token from Cloudflare Web Analytics.",
   "email": "",
   "linkedin": "",
   "resume": "",
-  "audit_price": "On request"
+  "audit_price": "On request",
+  "cloudflare_analytics_token": ""
 }

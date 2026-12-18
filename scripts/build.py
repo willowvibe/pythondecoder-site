@@ -118,6 +118,15 @@ def thumb(vid: str) -> str:
 
 
 # ------------------------------------------------------------------- template
+def analytics_tag() -> str:
+    """Cloudflare Web Analytics beacon: free, cookie-free, added only once a token is set."""
+    token = (SITE_CFG.get("cloudflare_analytics_token") or "").strip()
+    if not re.fullmatch(r"[0-9a-f]{32}", token):
+        return ""
+    beacon = json.dumps({"token": token})
+    return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{beacon}'></script>"
+
+
 def page(title: str, body: str, *, description: str, path: str, extra_head: str = "", active: str = "") -> str:
     def nav(href, label, key):
         cls = ' class="active"' if key == active else ""
@@ -166,6 +175,7 @@ def page(title: str, body: str, *, description: str, path: str, extra_head: str 
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+{analytics_tag()}
 </body>
 </html>
 """
@@ -566,7 +576,7 @@ def main() -> None:
     projects = json.loads((DATA / "projects.json").read_text(encoding="utf-8"))
     CASES[:] = json.loads((DATA / "case_studies.json").read_text(encoding="utf-8"))
     SITE_CFG.update(json.loads((DATA / "site.json").read_text(encoding="utf-8")))
-    for key in ("email", "linkedin", "resume"):
+    for key in ("email", "linkedin", "resume", "cloudflare_analytics_token"):
         if not SITE_CFG.get(key):
             print(f"note: data/site.json has no {key} yet; it is left off the pages", file=sys.stderr)
     saved = json.loads((DATA / "videos.json").read_text(encoding="utf-8"))
