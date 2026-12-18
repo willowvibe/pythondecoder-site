@@ -1,0 +1,109 @@
+[
+  {
+    "slug": "pipelineprobe",
+    "name": "PipelineProbe",
+    "repo": "https://github.com/willowvibe/pipelineprobe",
+    "demo": "https://willowvibe.github.io/pipelineprobe/",
+    "lang": "Python",
+    "stack": ["Python", "Airflow", "dbt", "Postgres", "BigQuery", "Snowflake"],
+    "tagline": "One read-only command that audits Airflow, dbt and your warehouse, and hands you a prioritized health report.",
+    "points": [
+      "Airflow: DAG failure rates, tasks with no retries and stale DAGs.",
+      "dbt: models with zero tests, models whose last run failed, and models with no description.",
+      "Warehouse: very large Postgres tables and tables missing created_at or updated_at, plus opt-in BigQuery and Snowflake cost insights.",
+      "One report with a 0 to 100 health score and critical, warning and info counts, as HTML and JSON."
+    ],
+    "code": "pip install pipelineprobe",
+    "featured": true
+  },
+  {
+    "slug": "observakit",
+    "name": "ObservaKit",
+    "repo": "https://github.com/willowvibe/ObservaKit",
+    "demo": "https://willowvibe.github.io/ObservaKit/",
+    "lang": "Python",
+    "stack": ["Python", "Docker Compose", "dbt", "Airflow", "Prometheus", "Grafana"],
+    "tagline": "Self-hosted data observability and FinOps for small data teams, running on your own infrastructure.",
+    "points": [
+      "Built for one to five person data teams that can't justify a commercial observability contract.",
+      "Freshness, quality, schema drift and volume anomaly checks, with alerts.",
+      "Prometheus and Grafana integration, plus a dashboard, an API and a CLI.",
+      "A one-command demo with a seeded warehouse that has a deliberately stale table, so every check has a real failure to show."
+    ],
+    "code": "git clone https://github.com/willowvibe/ObservaKit.git\ncd ObservaKit\nmake demo-up",
+    "featured": true
+  },
+  {
+    "slug": "rag-docs-chatbot",
+    "name": "RAG Docs Chatbot",
+    "repo": "https://github.com/willowvibe/rag-docs-chatbot",
+    "demo": "https://rag-docs-chatbot-three.vercel.app",
+    "lang": "Python",
+    "stack": ["Python", "FastAPI", "pgvector", "BGE embeddings", "OpenRouter", "Ollama"],
+    "tagline": "Ask your documents and get cited answers, with an evaluation score you can reproduce from a fresh clone.",
+    "points": [
+      "Ingests PDF, Markdown and HTML, embeds locally with BGE and searches with pgvector.",
+      "Answers carry [n] citations back to the source passage, and the bot refuses when the documents don't say.",
+      "Ships with a 40-question eval harness. One recorded run scored 87.5% evidence hit@5 and an MRR of 0.713.",
+      "Optional cross-encoder reranking, a rate-limited API and a web UI. Still pre-release."
+    ],
+    "code": "git clone https://github.com/willowvibe/rag-docs-chatbot.git\ncd rag-docs-chatbot\nmake up   # Postgres with pgvector",
+    "featured": true
+  },
+  {
+    "slug": "data-pipeline-template",
+    "name": "Data Pipeline Template",
+    "repo": "https://github.com/willowvibe/data-pipeline-template",
+    "demo": "https://willowvibe.github.io/data-pipeline-template/",
+    "lang": "Python",
+    "stack": ["Python", "Copier", "dbt", "DuckDB", "Postgres", "Airflow"],
+    "tagline": "Start a client data project in a day: ingestion, dbt models and tests, CI and optional Airflow from one command.",
+    "points": [
+      "Generates a complete weather pipeline that pulls hourly Open-Meteo data for three cities.",
+      "DuckDB for a zero-setup start or Postgres 16 in Docker, with optional Airflow and astronomer-cosmos.",
+      "dbt staging and marts with grain, range and relationship tests and source freshness.",
+      "ruff, sqlfluff, pre-commit, pytest and a GitHub Actions workflow, with an offline fixture so CI never needs the network."
+    ],
+    "code": "pipx install copier\ncopier copy gh:willowvibe/data-pipeline-template my-pipeline\ncd my-pipeline && make install && make up",
+    "featured": true
+  },
+  {
+    "slug": "plm-bom-pipeline",
+    "name": "PLM BOM Pipeline",
+    "repo": "https://github.com/willowvibe/plm-bom-pipeline",
+    "demo": "https://willowvibe.github.io/plm-bom-pipeline/",
+    "lang": "Python",
+    "stack": ["Python", "dbt", "DuckDB"],
+    "tagline": "Product lifecycle data, from parts and multi-level BOMs to change orders, flowing into tested dbt analytics.",
+    "points": [
+      "A standard-library Python generator for a fictional bicycle maker: 3 product families, 18 products and 2,000 parts.",
+      "Ten CSV exports, clean or with seeded defects, feed dbt staging, intermediate and seven mart tables.",
+      "175 data tests and a unit test, plus a check that proves each seeded defect fails exactly its own test.",
+      "All data is synthetic, and the build ends in a static HTML report."
+    ],
+    "code": "python3 -m venv .venv-dbt && . .venv-dbt/bin/activate\npip install -r requirements-dev.txt\nmake demo",
+    "featured": true
+  },
+  {
+    "slug": "vastuplan",
+    "name": "VastuPlan 2D",
+    "repo": "https://github.com/willowvibe/Home-vastu-plan",
+    "demo": "https://home-vastu-plan.vercel.app",
+    "lang": "TypeScript",
+    "stack": ["React 19", "Tailwind CSS", "TypeScript", "Gemini"],
+    "tagline": "Draw a floor plan and watch its Vastu score change as you move each room.",
+    "points": [
+      "Drag-and-drop rooms with snapping, resizing and multiple floors.",
+      "Plot size, setbacks, road direction and north angle, with the buildable area worked out for you.",
+      "A live Vastu score out of 100, colour-coded rooms and a 3x3 zone grid overlay.",
+      "AI review of the whole plan with Gemini, and AI renders of the layout. Currently in alpha."
+    ],
+    "code": "",
+    "featured": true
+  },
+  {"slug": "livecap", "name": "LiveCap", "repo": "https://github.com/willowvibe/LiveCap", "lang": "TypeScript", "tagline": "A browser-based screen recorder with webcam overlay, annotations and crash-safe recording.", "featured": false},
+  {"slug": "cosmicid", "name": "Cosmic ID", "repo": "https://github.com/willowvibe/CosmicId", "lang": "Kotlin", "tagline": "A native Android app that counts your exact age live and adds zodiac insights and milestone days.", "featured": false},
+  {"slug": "toolscontainer", "name": "Tools Container", "repo": "https://github.com/willowvibe/toolscontainer", "lang": "Python", "tagline": "Multi-purpose desktop tools, mostly scripted in Python.", "featured": false},
+  {"slug": "online-ide", "name": "Online IDE", "repo": "https://github.com/willowvibe/online-ide", "lang": "Python", "tagline": "An early experiment in an online IDE for faster Python runs.", "featured": false},
+  {"slug": "scrapy-bot", "name": "Scrapy Bot", "repo": "https://github.com/willowvibe/scrapy-bot", "lang": "Python", "tagline": "A crawler bot built with Scrapy and a small Flask front end.", "featured": false}
+]

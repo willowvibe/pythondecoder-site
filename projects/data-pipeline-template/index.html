@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Pipeline Template · Python Decoder</title>
+<meta name="description" content="Start a client data project in a day: ingestion, dbt models and tests, CI and optional Airflow from one command.">
+<link rel="canonical" href="https://pythondecoder.com/projects/data-pipeline-template/">
+<meta property="og:title" content="Data Pipeline Template · Python Decoder">
+<meta property="og:description" content="Start a client data project in a day: ingestion, dbt models and tests, CI and optional Airflow from one command.">
+<meta property="og:url" content="https://pythondecoder.com/projects/data-pipeline-template/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/videos/">videos</a>
+      <a href="/projects/" class="active">projects</a>
+      <a href="/#about">about</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head">
+  <div class="wrap">
+    <p class="kicker"><a href="/projects/">projects</a> / data-pipeline-template</p>
+    <h1>Data Pipeline Template</h1>
+    <p class="lead">Start a client data project in a day: ingestion, dbt models and tests, CI and optional Airflow from one command.</p>
+    <div class="actions"><a class="btn primary" href="https://willowvibe.github.io/data-pipeline-template/">Live demo</a><a class="btn" href="https://github.com/willowvibe/data-pipeline-template">View the code</a></div>
+    <ul class="stack big"><li>Python</li><li>Copier</li><li>dbt</li><li>DuckDB</li><li>Postgres</li><li>Airflow</li></ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>What it does</h2>
+    <ul class="ticks"><li>Generates a complete weather pipeline that pulls hourly Open-Meteo data for three cities.</li><li>DuckDB for a zero-setup start or Postgres 16 in Docker, with optional Airflow and astronomer-cosmos.</li><li>dbt staging and marts with grain, range and relationship tests and source freshness.</li><li>ruff, sqlfluff, pre-commit, pytest and a GitHub Actions workflow, with an offline fixture so CI never needs the network.</li></ul>
+    <h2>Run it</h2>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span></div><pre><span class="prompt">$</span> pipx install copier
+<span class="prompt">$</span> copier copy gh:willowvibe/data-pipeline-template my-pipeline
+<span class="prompt">$</span> cd my-pipeline &amp;&amp; make install &amp;&amp; make up
+</pre></div>
+<p class="dim">Full setup steps are in the README on GitHub.</p>
+    <div class="sub-band"><p>I explain builds like this on YouTube.</p><a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

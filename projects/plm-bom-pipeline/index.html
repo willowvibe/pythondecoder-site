@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLM BOM Pipeline · Python Decoder</title>
+<meta name="description" content="Product lifecycle data, from parts and multi-level BOMs to change orders, flowing into tested dbt analytics.">
+<link rel="canonical" href="https://pythondecoder.com/projects/plm-bom-pipeline/">
+<meta property="og:title" content="PLM BOM Pipeline · Python Decoder">
+<meta property="og:description" content="Product lifecycle data, from parts and multi-level BOMs to change orders, flowing into tested dbt analytics.">
+<meta property="og:url" content="https://pythondecoder.com/projects/plm-bom-pipeline/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/videos/">videos</a>
+      <a href="/projects/" class="active">projects</a>
+      <a href="/#about">about</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head">
+  <div class="wrap">
+    <p class="kicker"><a href="/projects/">projects</a> / plm-bom-pipeline</p>
+    <h1>PLM BOM Pipeline</h1>
+    <p class="lead">Product lifecycle data, from parts and multi-level BOMs to change orders, flowing into tested dbt analytics.</p>
+    <div class="actions"><a class="btn primary" href="https://willowvibe.github.io/plm-bom-pipeline/">Live demo</a><a class="btn" href="https://github.com/willowvibe/plm-bom-pipeline">View the code</a></div>
+    <ul class="stack big"><li>Python</li><li>dbt</li><li>DuckDB</li></ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>What it does</h2>
+    <ul class="ticks"><li>A standard-library Python generator for a fictional bicycle maker: 3 product families, 18 products and 2,000 parts.</li><li>Ten CSV exports, clean or with seeded defects, feed dbt staging, intermediate and seven mart tables.</li><li>175 data tests and a unit test, plus a check that proves each seeded defect fails exactly its own test.</li><li>All data is synthetic, and the build ends in a static HTML report.</li></ul>
+    <h2>Run it</h2>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span></div><pre><span class="prompt">$</span> python3 -m venv .venv-dbt &amp;&amp; . .venv-dbt/bin/activate
+<span class="prompt">$</span> pip install -r requirements-dev.txt
+<span class="prompt">$</span> make demo
+</pre></div>
+<p class="dim">Full setup steps are in the README on GitHub.</p>
+    <div class="sub-band"><p>I explain builds like this on YouTube.</p><a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

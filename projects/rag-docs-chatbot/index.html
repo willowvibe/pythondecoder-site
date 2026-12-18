@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Docs Chatbot · Python Decoder</title>
+<meta name="description" content="Ask your documents and get cited answers, with an evaluation score you can reproduce from a fresh clone.">
+<link rel="canonical" href="https://pythondecoder.com/projects/rag-docs-chatbot/">
+<meta property="og:title" content="RAG Docs Chatbot · Python Decoder">
+<meta property="og:description" content="Ask your documents and get cited answers, with an evaluation score you can reproduce from a fresh clone.">
+<meta property="og:url" content="https://pythondecoder.com/projects/rag-docs-chatbot/">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <a href="/videos/">videos</a>
+      <a href="/projects/" class="active">projects</a>
+      <a href="/#about">about</a>
+      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head">
+  <div class="wrap">
+    <p class="kicker"><a href="/projects/">projects</a> / rag-docs-chatbot</p>
+    <h1>RAG Docs Chatbot</h1>
+    <p class="lead">Ask your documents and get cited answers, with an evaluation score you can reproduce from a fresh clone.</p>
+    <div class="actions"><a class="btn primary" href="https://rag-docs-chatbot-three.vercel.app">Live demo</a><a class="btn" href="https://github.com/willowvibe/rag-docs-chatbot">View the code</a></div>
+    <ul class="stack big"><li>Python</li><li>FastAPI</li><li>pgvector</li><li>BGE embeddings</li><li>OpenRouter</li><li>Ollama</li></ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>What it does</h2>
+    <ul class="ticks"><li>Ingests PDF, Markdown and HTML, embeds locally with BGE and searches with pgvector.</li><li>Answers carry [n] citations back to the source passage, and the bot refuses when the documents don&#x27;t say.</li><li>Ships with a 40-question eval harness. One recorded run scored 87.5% evidence hit@5 and an MRR of 0.713.</li><li>Optional cross-encoder reranking, a rate-limited API and a web UI. Still pre-release.</li></ul>
+    <h2>Run it</h2>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span></div><pre><span class="prompt">$</span> git clone https://github.com/willowvibe/rag-docs-chatbot.git
+<span class="prompt">$</span> cd rag-docs-chatbot
+<span class="prompt">$</span> make up   # Postgres with pgvector
+</pre></div>
+<p class="dim">Full setup steps are in the README on GitHub.</p>
+    <div class="sub-band"><p>I explain builds like this on YouTube.</p><a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
