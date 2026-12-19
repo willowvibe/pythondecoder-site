@@ -9,6 +9,11 @@
 <meta property="og:title" content="Python Decoder: learn Python by building real things">
 <meta property="og:description" content="Python tutorials on YouTube and open-source data tools and AI apps by Harish, a data engineer.">
 <meta property="og:url" content="https://pythondecoder.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python Decoder">
+<meta property="og:image" content="https://pythondecoder.com/assets/og/site.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pythondecoder.com/assets/og/site.png">
 <meta name="theme-color" content="#0a0e1a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,12 +27,15 @@
   <div class="wrap top-in">
     <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
     <nav>
-      <a href="/work/">work</a>
-      <a href="/videos/">videos</a>
-      <a href="/projects/">projects</a>
-      <a href="/about/">about</a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/">work</a>
+        <a href="/videos/">videos</a>
+        <a href="/projects/">projects</a>
+        <a href="/about/">about</a>
+        <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+      </div>
       <a class="btn-hire" href="/hire/">Hire me</a>
-      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
     </nav>
   </div>
 </header>
@@ -37,7 +45,7 @@
   <div class="wrap hero-in">
     <div>
       <p class="kicker"><span class="prompt">$</span> whoami</p>
-      <h1><span class="decode" data-text="Decoding Python">Decoding Python</span><br><span class="hl">by building real things.</span></h1>
+      <h1><span class="sr-only">Decoding Python by building real things.</span><span aria-hidden="true"><span class="decode" data-text="Decoding Python">Decoding Python</span><br><span class="hl">by building real things.</span></span></h1>
       <p class="lead">I'm Harish, a data engineer and Python developer. I build data pipelines and AI apps in the open, measure how well they work, and explain them on YouTube.</p>
       <div class="actions">
         <a class="btn primary" href="/work/">See my work</a>
@@ -66,31 +74,31 @@
     <h2>Proof, with numbers</h2>
     <p class="sub">Each case study covers the problem, what I built, the measured result and its limits.</p>
     <div class="pgrid"><a class="pcard case" href="/work/rag-docs-chatbot/">
-  <div class="pcard-top"><span class="file">rag-docs-chatbot</span><span class="lang">AI and LLM roles</span></div>
+  <div class="pcard-top"><span class="file">rag-docs-chatbot</span><span class="lang">RAG · LLM evals</span></div>
   <div class="metric"><span class="mval">87.5%</span><span class="mlab">evidence hit@5 (vector search)</span></div>
   <h3>RAG docs chatbot</h3>
   <p>A document chatbot that cites its sources, with an eval score anyone can reproduce</p>
   <span class="more">read the case study →</span>
 </a><a class="pcard case" href="/work/pipelineprobe/">
-  <div class="pcard-top"><span class="file">pipelineprobe</span><span class="lang">data engineering roles and pipeline audits</span></div>
+  <div class="pcard-top"><span class="file">pipelineprobe</span><span class="lang">Airflow · dbt audit</span></div>
   <div class="metric"><span class="mval">30/100</span><span class="mlab">health score of the sample audit</span></div>
   <h3>PipelineProbe</h3>
   <p>One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix</p>
   <span class="more">read the case study →</span>
 </a><a class="pcard case" href="/work/observakit/">
-  <div class="pcard-top"><span class="file">observakit</span><span class="lang">data platform and analytics engineering roles</span></div>
+  <div class="pcard-top"><span class="file">observakit</span><span class="lang">Data observability</span></div>
   <div class="metric"><span class="mval">15 min</span><span class="mlab">for a freshness alert to fire</span></div>
   <h3>ObservaKit</h3>
   <p>A self-hosted data observability kit that catches stale, broken and drifting tables</p>
   <span class="more">read the case study →</span>
 </a><a class="pcard case" href="/work/data-pipeline-template/">
-  <div class="pcard-top"><span class="file">data-pipeline-template</span><span class="lang">data engineering roles and new client projects</span></div>
+  <div class="pcard-top"><span class="file">data-pipeline-template</span><span class="lang">dbt · CI template</span></div>
   <div class="metric"><span class="mval">4</span><span class="mlab">warehouse × orchestrator combinations tested in CI</span></div>
   <h3>Data pipeline template</h3>
   <p>Start a client data project in a day, with tests and CI already in place</p>
   <span class="more">read the case study →</span>
 </a><a class="pcard case" href="/work/plm-bom-pipeline/">
-  <div class="pcard-top"><span class="file">plm-bom-pipeline</span><span class="lang">analytics engineering and data quality work</span></div>
+  <div class="pcard-top"><span class="file">plm-bom-pipeline</span><span class="lang">Data quality · dbt</span></div>
   <div class="metric"><span class="mval">2,000</span><span class="mlab">parts across 18 products</span></div>
   <h3>PLM BOM pipeline</h3>
   <p>Product data into tested analytics, with each data-quality defect caught by exactly its own test</p>
@@ -104,24 +112,27 @@
   <div class="wrap">
     <div class="sec-head"><p class="kicker"><span class="prompt">02</span> // latest videos</p><a class="link" href="/videos/">all videos →</a></div>
     <h2>Fresh from the channel</h2>
-    <div class="vgrid"><a class="vcard" href="/videos/afpSpDeHI-4/">
-  <div class="vthumb"><img src="https://i.ytimg.com/vi/afpSpDeHI-4/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
-  <div class="vmeta"><h3>Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts</h3><p>18 Dec 2026 <span class="chip">short</span></p></div>
-</a><a class="vcard" href="/videos/vWPLZhcTZSI/">
-  <div class="vthumb"><img src="https://i.ytimg.com/vi/vWPLZhcTZSI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
-  <div class="vmeta"><h3>Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts</h3><p>15 Dec 2026 <span class="chip">short</span></p></div>
-</a><a class="vcard" href="/videos/_kHwgFG5Ce8/">
+    <h3 class="mini first">Tutorials</h3><div class="vgrid"><a class="vcard" href="/videos/_kHwgFG5Ce8/">
   <div class="vthumb"><img src="https://i.ytimg.com/vi/_kHwgFG5Ce8/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
   <div class="vmeta"><h3>Stop Using pip: uv in 5 Minutes (2026 Setup)</h3><p>12 Dec 2026 </p></div>
-</a><a class="vcard" href="/videos/F8Au0VihNOw/">
-  <div class="vthumb"><img src="https://i.ytimg.com/vi/F8Au0VihNOw/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
-  <div class="vmeta"><h3>Claude Got My Discount Function Wrong. One File Fixed It. #shorts</h3><p>11 Dec 2026 <span class="chip">short</span></p></div>
-</a><a class="vcard" href="/videos/5S3seFy86co/">
-  <div class="vthumb"><img src="https://i.ytimg.com/vi/5S3seFy86co/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
-  <div class="vmeta"><h3>DuckDB vs pandas on a 1 GB CSV: Nearly 2× Faster, ~¼ the RAM, Same Answer #shorts</h3><p>8 Dec 2026 <span class="chip">short</span></p></div>
 </a><a class="vcard" href="/videos/R6XMc_unOYA/">
   <div class="vthumb"><img src="https://i.ytimg.com/vi/R6XMc_unOYA/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
   <div class="vmeta"><h3>Build an MCP Server in Python for Claude Code (FastMCP Tutorial)</h3><p>5 Dec 2026 </p></div>
+</a><a class="vcard" href="/videos/zDa-6B-8f-s/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/zDa-6B-8f-s/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Python 3.15 Is Out: 6 Features You&#x27;ll Actually Use</h3><p>28 Nov 2026 </p></div>
+</a></div><h3 class="mini">Shorts</h3><div class="vgrid shorts"><a class="vcard short" href="/videos/afpSpDeHI-4/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/afpSpDeHI-4/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts</h3><p>18 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard short" href="/videos/vWPLZhcTZSI/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/vWPLZhcTZSI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts</h3><p>15 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard short" href="/videos/F8Au0VihNOw/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/F8Au0VihNOw/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Claude Got My Discount Function Wrong. One File Fixed It. #shorts</h3><p>11 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard short" href="/videos/5S3seFy86co/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/5S3seFy86co/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>DuckDB vs pandas on a 1 GB CSV: Nearly 2× Faster, ~¼ the RAM, Same Answer #shorts</h3><p>8 Dec 2026 <span class="chip">short</span></p></div>
 </a></div>
     <div class="sub-band">
       <p><strong>New videos land here automatically.</strong> Subscribe so you see them first.</p>
@@ -132,40 +143,10 @@
 
 <section class="sec" id="projects">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker"><span class="prompt">03</span> // built in the open</p><a class="link" href="https://github.com/willowvibe">github.com/willowvibe →</a></div>
-    <h2>Projects you can clone and run</h2>
-    <p class="sub">Real tools with real demos. Each one has a page that explains what it does and how to run it.</p>
-    <div class="pgrid"><a class="pcard" href="/projects/pipelineprobe/">
-  <div class="pcard-top"><span class="file">pipelineprobe.py</span><span class="lang">Python</span></div>
-  <h3>PipelineProbe</h3>
-  <p>One read-only command that audits Airflow, dbt and your warehouse, and hands you a prioritized health report.</p>
-  <ul class="stack"><li>Python</li><li>Airflow</li><li>dbt</li><li>Postgres</li></ul>
-  <span class="more">read the build →</span>
-</a><a class="pcard" href="/projects/observakit/">
-  <div class="pcard-top"><span class="file">observakit.py</span><span class="lang">Python</span></div>
-  <h3>ObservaKit</h3>
-  <p>Self-hosted data observability and FinOps for small data teams, running on your own infrastructure.</p>
-  <ul class="stack"><li>Python</li><li>Docker Compose</li><li>dbt</li><li>Airflow</li></ul>
-  <span class="more">read the build →</span>
-</a><a class="pcard" href="/projects/rag-docs-chatbot/">
-  <div class="pcard-top"><span class="file">rag-docs-chatbot.py</span><span class="lang">Python</span></div>
-  <h3>RAG Docs Chatbot</h3>
-  <p>Ask your documents and get cited answers, with an evaluation score you can reproduce from a fresh clone.</p>
-  <ul class="stack"><li>Python</li><li>FastAPI</li><li>pgvector</li><li>BGE embeddings</li></ul>
-  <span class="more">read the build →</span>
-</a><a class="pcard" href="/projects/data-pipeline-template/">
-  <div class="pcard-top"><span class="file">data-pipeline-template.py</span><span class="lang">Python</span></div>
-  <h3>Data Pipeline Template</h3>
-  <p>Start a client data project in a day: ingestion, dbt models and tests, CI and optional Airflow from one command.</p>
-  <ul class="stack"><li>Python</li><li>Copier</li><li>dbt</li><li>DuckDB</li></ul>
-  <span class="more">read the build →</span>
-</a><a class="pcard" href="/projects/plm-bom-pipeline/">
-  <div class="pcard-top"><span class="file">plm-bom-pipeline.py</span><span class="lang">Python</span></div>
-  <h3>PLM BOM Pipeline</h3>
-  <p>Product lifecycle data, from parts and multi-level BOMs to change orders, flowing into tested dbt analytics.</p>
-  <ul class="stack"><li>Python</li><li>dbt</li><li>DuckDB</li></ul>
-  <span class="more">read the build →</span>
-</a><a class="pcard" href="/projects/vastuplan/">
+    <div class="sec-head"><p class="kicker"><span class="prompt">03</span> // built in the open</p><a class="link" href="/projects/">all projects →</a></div>
+    <h2>More projects you can clone and run</h2>
+    <p class="sub">Beyond the case studies above: more tools and apps, all open source on <a href="https://github.com/willowvibe">GitHub</a>.</p>
+    <div class="pgrid"><a class="pcard" href="/projects/vastuplan/">
   <div class="pcard-top"><span class="file">vastuplan.py</span><span class="lang">TypeScript</span></div>
   <h3>VastuPlan 2D</h3>
   <p>Draw a floor plan and watch its Vastu score change as you move each room.</p>

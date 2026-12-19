@@ -9,6 +9,11 @@
 <meta property="og:title" content="RAG docs chatbot: case study · Python Decoder">
 <meta property="og:description" content="A document chatbot that cites its sources, with an eval score anyone can reproduce">
 <meta property="og:url" content="https://pythondecoder.com/work/rag-docs-chatbot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python Decoder">
+<meta property="og:image" content="https://pythondecoder.com/assets/og/work-rag-docs-chatbot.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pythondecoder.com/assets/og/work-rag-docs-chatbot.png">
 <meta name="theme-color" content="#0a0e1a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,12 +27,15 @@
   <div class="wrap top-in">
     <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
     <nav>
-      <a href="/work/" class="active">work</a>
-      <a href="/videos/">videos</a>
-      <a href="/projects/">projects</a>
-      <a href="/about/">about</a>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/" class="active">work</a>
+        <a href="/videos/">videos</a>
+        <a href="/projects/">projects</a>
+        <a href="/about/">about</a>
+        <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+      </div>
       <a class="btn-hire" href="/hire/">Hire me</a>
-      <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
     </nav>
   </div>
 </header>
@@ -54,19 +62,19 @@
   <div class="sub-band"><p><strong>Want this for your stack?</strong> I take on audits and builds like this one.</p><a class="btn primary" href="/hire/">Hire me</a></div>
   <h2>More case studies</h2>
   <div class="pgrid three"><a class="pcard case" href="/work/pipelineprobe/">
-  <div class="pcard-top"><span class="file">pipelineprobe</span><span class="lang">data engineering roles and pipeline audits</span></div>
+  <div class="pcard-top"><span class="file">pipelineprobe</span><span class="lang">Airflow · dbt audit</span></div>
   <div class="metric"><span class="mval">30/100</span><span class="mlab">health score of the sample audit</span></div>
   <h3>PipelineProbe</h3>
   <p>One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix</p>
   <span class="more">read the case study →</span>
 </a><a class="pcard case" href="/work/observakit/">
-  <div class="pcard-top"><span class="file">observakit</span><span class="lang">data platform and analytics engineering roles</span></div>
+  <div class="pcard-top"><span class="file">observakit</span><span class="lang">Data observability</span></div>
   <div class="metric"><span class="mval">15 min</span><span class="mlab">for a freshness alert to fire</span></div>
   <h3>ObservaKit</h3>
   <p>A self-hosted data observability kit that catches stale, broken and drifting tables</p>
   <span class="more">read the case study →</span>
 </a><a class="pcard case" href="/work/data-pipeline-template/">
-  <div class="pcard-top"><span class="file">data-pipeline-template</span><span class="lang">data engineering roles and new client projects</span></div>
+  <div class="pcard-top"><span class="file">data-pipeline-template</span><span class="lang">dbt · CI template</span></div>
   <div class="metric"><span class="mval">4</span><span class="mlab">warehouse × orchestrator combinations tested in CI</span></div>
   <h3>Data pipeline template</h3>
   <p>Start a client data project in a day, with tests and CI already in place</p>
