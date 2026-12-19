@@ -4,6 +4,7 @@
     "name": "RAG docs chatbot",
     "headline": "A document chatbot that cites its sources, with an eval score anyone can reproduce",
     "for": "AI and LLM roles",
+    "tag": "RAG · LLM evals",
     "problem": "Most document chatbots are shown with a few hand-picked questions, so nobody knows how often they retrieve the right passage or make things up. Teams need answers they can trace back to a source, and a number that says how well retrieval works before they trust it.",
     "built": [
       "Ingestion for PDF, Markdown and HTML, with local BGE embeddings stored in Postgres with pgvector.",
@@ -34,6 +35,7 @@
     "name": "PipelineProbe",
     "headline": "One read-only command that audits Airflow, dbt and the warehouse and ranks what to fix",
     "for": "data engineering roles and pipeline audits",
+    "tag": "Airflow · dbt audit",
     "problem": "Small data teams rarely know how healthy their pipelines are until something breaks. Failing DAGs, untested dbt models and oversized tables pile up quietly, and nobody has time to go looking.",
     "built": [
       "Airflow checks for DAG failure rates, tasks with no retries and stale DAGs.",
@@ -63,6 +65,7 @@
     "name": "ObservaKit",
     "headline": "A self-hosted data observability kit that catches stale, broken and drifting tables",
     "for": "data platform and analytics engineering roles",
+    "tag": "Data observability",
     "problem": "When a pipeline breaks at night, stakeholders usually find out first from a stale dashboard. Commercial observability tools fix that, but small teams can't justify the contract.",
     "built": [
       "Freshness, volume, schema and custom SQL checks against the warehouse.",
@@ -91,6 +94,7 @@
     "name": "Data pipeline template",
     "headline": "Start a client data project in a day, with tests and CI already in place",
     "for": "data engineering roles and new client projects",
+    "tag": "dbt · CI template",
     "problem": "Every new data project starts by rebuilding the same scaffolding: ingestion, a warehouse, dbt, tests, CI and Docker. Done in a hurry, the tests and docs are the first thing skipped.",
     "built": [
       "A Copier template that generates a working project from one command, with Open-Meteo weather ingestion as the example source.",
@@ -119,6 +123,7 @@
     "name": "PLM BOM pipeline",
     "headline": "Product data into tested analytics, with each data-quality defect caught by exactly its own test",
     "for": "analytics engineering and data quality work",
+    "tag": "Data quality · dbt",
     "problem": "Manufacturing product data (parts, multi-level bills of material and change orders) is full of quiet errors such as cycles, orphan parts and unit mismatches. Generic tests either miss them or fail for the wrong reason.",
     "built": [
       "A deterministic generator for a fictional bicycle maker: the same seed always gives byte-identical files.",

@@ -127,10 +127,13 @@ def analytics_tag() -> str:
     return f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{beacon}'></script>"
 
 
-def page(title: str, body: str, *, description: str, path: str, extra_head: str = "", active: str = "") -> str:
+def page(title: str, body: str, *, description: str, path: str, extra_head: str = "", active: str = "",
+         image: str = "/assets/og/site.png") -> str:
     def nav(href, label, key):
         cls = ' class="active"' if key == active else ""
         return f'<a href="{href}"{cls}>{label}</a>'
+
+    img = image if image.startswith("http") else SITE + image
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -143,6 +146,11 @@ def page(title: str, body: str, *, description: str, path: str, extra_head: str 
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python Decoder">
+<meta property="og:image" content="{e(img)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{e(img)}">
 <meta name="theme-color" content="#0a0e1a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -156,12 +164,15 @@ def page(title: str, body: str, *, description: str, path: str, extra_head: str 
   <div class="wrap top-in">
     <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
     <nav>
-      {nav("/work/", "work", "work")}
-      {nav("/videos/", "videos", "videos")}
-      {nav("/projects/", "projects", "projects")}
-      {nav("/about/", "about", "about")}
+      <div class="nav-links" id="nav-links">
+        {nav("/work/", "work", "work")}
+        {nav("/videos/", "videos", "videos")}
+        {nav("/projects/", "projects", "projects")}
+        {nav("/about/", "about", "about")}
+        <a class="btn-sub" href="{SUBSCRIBE_URL}">Subscribe</a>
+      </div>
       <a class="btn-hire" href="/hire/">Hire me</a>
-      <a class="btn-sub" href="{SUBSCRIBE_URL}">Subscribe</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
     </nav>
   </div>
 </header>
@@ -183,10 +194,23 @@ def page(title: str, body: str, *, description: str, path: str, extra_head: str 
 
 def video_card(v: dict) -> str:
     tag = '<span class="chip">short</span>' if v.get("short") else ""
-    return f"""<a class="vcard" href="/videos/{v['id']}/">
+    cls = "vcard short" if v.get("short") else "vcard"
+    return f"""<a class="{cls}" href="/videos/{v['id']}/">
   <div class="vthumb"><img src="{thumb(v['id'])}" alt="" loading="lazy"><span class="play">▶</span></div>
   <div class="vmeta"><h3>{e(v['title'])}</h3><p>{nice_date(v.get('published', ''))} {tag}</p></div>
 </a>"""
+
+
+def video_sections(videos: list[dict], long_n: int | None = None, short_n: int | None = None) -> str:
+    """Full tutorials first, then Shorts in their own row with vertical thumbnails."""
+    longs = [v for v in videos if not v.get("short")][:long_n]
+    shorts = [v for v in videos if v.get("short")][:short_n]
+    out = ""
+    if longs:
+        out += f'<h3 class="mini first">Tutorials</h3><div class="vgrid">{"".join(video_card(v) for v in longs)}</div>'
+    if shorts:
+        out += f'<h3 class="mini">Shorts</h3><div class="vgrid shorts">{"".join(video_card(v) for v in shorts)}</div>'
+    return out
 
 
 def playlist_embed() -> str:
@@ -206,13 +230,11 @@ def project_card(p: dict) -> str:
 
 # ---------------------------------------------------------------------- pages
 def build_home(projects: list[dict], videos: list[dict]) -> str:
-    featured = [p for p in projects if p.get("featured")]
+    # Projects that already have a case study are shown once, in the case studies section.
+    case_slugs = {c["slug"] for c in CASES}
+    featured = [p for p in projects if p.get("featured") and p["slug"] not in case_slugs]
     others = [p for p in projects if not p.get("featured")]
-    latest = videos[:6]
-    if latest:
-        vids = f'<div class="vgrid">{"".join(video_card(v) for v in latest)}</div>'
-    else:
-        vids = playlist_embed()
+    vids = video_sections(videos, long_n=3, short_n=4) if videos else playlist_embed()
     small = "".join(
         f'<li><a href="{p["repo"]}"><span class="file">{e(p["name"])}</span></a> <span class="dim">{e(p["lang"])}</span> — {e(p["tagline"])}</li>'
         for p in others
@@ -222,7 +244,7 @@ def build_home(projects: list[dict], videos: list[dict]) -> str:
   <div class="wrap hero-in">
     <div>
       <p class="kicker"><span class="prompt">$</span> whoami</p>
-      <h1><span class="decode" data-text="Decoding Python">Decoding Python</span><br><span class="hl">by building real things.</span></h1>
+      <h1><span class="sr-only">Decoding Python by building real things.</span><span aria-hidden="true"><span class="decode" data-text="Decoding Python">Decoding Python</span><br><span class="hl">by building real things.</span></span></h1>
       <p class="lead">I'm Harish, a data engineer and Python developer. I build data pipelines and AI apps in the open, measure how well they work, and explain them on YouTube.</p>
       <div class="actions">
         <a class="btn primary" href="/work/">See my work</a>
@@ -269,9 +291,9 @@ def build_home(projects: list[dict], videos: list[dict]) -> str:
 
 <section class="sec" id="projects">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker"><span class="prompt">03</span> // built in the open</p><a class="link" href="{GITHUB_ORG}">github.com/willowvibe →</a></div>
-    <h2>Projects you can clone and run</h2>
-    <p class="sub">Real tools with real demos. Each one has a page that explains what it does and how to run it.</p>
+    <div class="sec-head"><p class="kicker"><span class="prompt">03</span> // built in the open</p><a class="link" href="/projects/">all projects →</a></div>
+    <h2>More projects you can clone and run</h2>
+    <p class="sub">Beyond the case studies above: more tools and apps, all open source on <a href="{GITHUB_ORG}">GitHub</a>.</p>
     <div class="pgrid">{"".join(project_card(p) for p in featured)}</div>
     <h3 class="mini">Smaller builds and experiments</h3>
     <ul class="smalllist">{small}</ul>
@@ -390,12 +412,12 @@ def build_video(v: dict, videos: list[dict]) -> str:
 </div></section>
 """
     return page(f"{v['title']} · Python Decoder", body, description=(v.get("description") or v["title"])[:160],
-                path=f"/videos/{v['id']}/", active="videos",
+                path=f"/videos/{v['id']}/", active="videos", image=thumb(v["id"]),
                 extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>')
 
 
 def build_videos_index(videos: list[dict]) -> str:
-    grid = f'<div class="vgrid">{"".join(video_card(v) for v in videos)}</div>' if videos else playlist_embed()
+    grid = video_sections(videos) if videos else playlist_embed()
     body = f"""
 <section class="sec page-head"><div class="wrap">
   <p class="kicker"><span class="prompt">$</span> ls videos/</p>
@@ -432,7 +454,7 @@ def contact_lines() -> str:
 def case_card(c: dict) -> str:
     top = c["results"][0]
     return f"""<a class="pcard case" href="/work/{c['slug']}/">
-  <div class="pcard-top"><span class="file">{e(c['slug'])}</span><span class="lang">{e(c['for'])}</span></div>
+  <div class="pcard-top"><span class="file">{e(c['slug'])}</span><span class="lang">{e(c.get('tag') or c['for'])}</span></div>
   <div class="metric"><span class="mval">{e(top['value'])}</span><span class="mlab">{e(top['label'])}</span></div>
   <h3>{e(c['name'])}</h3>
   <p>{e(c['headline'])}</p>
@@ -474,8 +496,9 @@ def build_case(c: dict) -> str:
 """
     ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": c["name"], "headline": c["headline"],
           "author": {"@type": "Person", "name": "Harish"}, "url": f"{SITE}/work/{c['slug']}/", "codeRepository": c["repo"]}
+    og = f"/assets/og/work-{c['slug']}.png"
     return page(f"{c['name']}: case study · Python Decoder", body, description=c["headline"], path=f"/work/{c['slug']}/",
-                active="work", extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>')
+                active="work", image=og if (ROOT / og.lstrip("/")).exists() else "/assets/og/site.png", extra_head=f'<script type="application/ld+json">{json.dumps(ld)}</script>')
 
 
 def build_work_index() -> str:

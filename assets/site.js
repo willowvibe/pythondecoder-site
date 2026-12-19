@@ -28,3 +28,17 @@
     tick();
   });
 })();
+
+// Phone menu: the button opens and closes the nav links.
+(function () {
+  var btn = document.querySelector(".menu-btn");
+  var links = document.getElementById("nav-links");
+  if (!btn || !links) return;
+  function set(open) {
+    links.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") set(false); });
+  links.addEventListener("click", function (ev) { if (ev.target.tagName === "A") set(false); });
+})();
