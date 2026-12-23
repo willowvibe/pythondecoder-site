@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polars Was 2× Faster Than pandas. One Word Made It 3.7×. #shorts · Python Decoder</title>
+<meta name="description" content="Same 1 GB CSV (17 million orders), same question (revenue per city, top 10), 10 runs each on a quiet laptop.
+
+- pandas read_csv + groupby: 0.93 to 0.98 s, 3.12 ">
+<link rel="canonical" href="https://pythondecoder.com/videos/DiGQsDwqoUM/">
+<meta property="og:title" content="Polars Was 2× Faster Than pandas. One Word Made It 3.7×. #shorts · Python Decoder">
+<meta property="og:description" content="Same 1 GB CSV (17 million orders), same question (revenue per city, top 10), 10 runs each on a quiet laptop.
+
+- pandas read_csv + groupby: 0.93 to 0.98 s, 3.12 ">
+<meta property="og:url" content="https://pythondecoder.com/videos/DiGQsDwqoUM/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Python Decoder">
+<meta property="og:image" content="https://i.ytimg.com/vi/DiGQsDwqoUM/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/DiGQsDwqoUM/hqdefault.jpg">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Polars Was 2\u00d7 Faster Than pandas. One Word Made It 3.7\u00d7. #shorts", "description": "Same 1 GB CSV (17 million orders), same question (revenue per city, top 10), 10 runs each on a quiet laptop.\n\n- pandas read_csv + groupby: 0.93 to 0.98 s, 3.12 GB of RAM.\n- Polars read_csv + group_by: 0.49 to 0.54 s, 3.05 GB of RAM (about 12 cores busy; pandas used about 4).\n- Polars scan_csv ... .collect(): 0.25 to 0.28 s, 1.20 to 1.21 GB of RAM.\nAll three gave the same top 10, down to the paisa.\n\nThe one word: read_csv \u2192 scan_csv (0.52 s \u2192 0.26 s, 2\u00d7 on its own; 3.7\u00d7 against pandas). scan_csv ", "thumbnailUrl": "https://i.ytimg.com/vi/DiGQsDwqoUM/hqdefault.jpg", "uploadDate": "2026-12-22T13:00:14+00:00", "embedUrl": "https://www.youtube.com/embed/DiGQsDwqoUM"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><span class="prompt">&gt;&gt;&gt;</span> python<span class="hl">.decode</span>()</a>
+    <nav>
+      <div class="nav-links" id="nav-links">
+        <a href="/work/">work</a>
+        <a href="/videos/" class="active">videos</a>
+        <a href="/projects/">projects</a>
+        <a href="/about/">about</a>
+        <a class="btn-sub" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">Subscribe</a>
+      </div>
+      <a class="btn-hire" href="/hire/">Hire me</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="sec page-head"><div class="wrap narrow">
+  <p class="kicker"><a href="/videos/">videos</a> / 22 Dec 2026</p>
+  <h1 class="vtitle">Polars Was 2× Faster Than pandas. One Word Made It 3.7×. #shorts</h1>
+  <div class="embed tall"><iframe src="https://www.youtube-nocookie.com/embed/DiGQsDwqoUM" title="Polars Was 2× Faster Than pandas. One Word Made It 3.7×. #shorts" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="actions"><a class="btn primary" href="https://www.youtube.com/@pythondecoder101?sub_confirmation=1">▶ Subscribe</a><a class="btn" href="https://www.youtube.com/watch?v=DiGQsDwqoUM">Watch on YouTube</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow">
+  <h2>Code for this video</h2>
+  <p class="dim">No code is linked for this video yet. Browse the projects on <a href="https://github.com/willowvibe">GitHub</a>.</p>
+  <h2>Notes</h2>
+  <div class="desc">Same 1 GB CSV (17 million orders), same question (revenue per city, top 10), 10 runs each on a quiet laptop.<br>
+<br>
+- pandas read_csv + groupby: 0.93 to 0.98 s, 3.12 GB of RAM.<br>
+- Polars read_csv + group_by: 0.49 to 0.54 s, 3.05 GB of RAM (about 12 cores busy; pandas used about 4).<br>
+- Polars scan_csv ... .collect(): 0.25 to 0.28 s, 1.20 to 1.21 GB of RAM.<br>
+All three gave the same top 10, down to the paisa.<br>
+<br>
+The one word: read_csv → scan_csv (0.52 s → 0.26 s, 2× on its own; 3.7× against pandas). scan_csv is lazy: nothing runs until .collect(), so Polars plans the whole query first. Its plan says &quot;PROJECT 2/7 COLUMNS&quot;: it keeps only the two columns the question needs (the CSV is still scanned row by row).<br>
+<br>
+Ryzen 7 7735HS (16 threads), file already in the page cache, import time not counted. polars 2.2.0, pandas 3.1.2 with pyarrow 26.0.1, Python 3.15. DuckDB on the same file took 0.50 s (Tools #1). Your numbers will differ.<br>
+<br>
+Python, decoded: one practical Python tool per Short. Next: Ruff against flake8.<br>
+<br>
+#python #polars #pandas #dataengineering #shorts</div>
+  <h2>More videos</h2><div class="vgrid"><a class="vcard" href="/videos/n_jcvUSstuc/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/n_jcvUSstuc/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Your First Data Analysis Project in Python (Real UPI Data, Beginner Step by Step)</h3><p>19 Dec 2026 </p></div>
+</a><a class="vcard short" href="/videos/afpSpDeHI-4/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/afpSpDeHI-4/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Claude Code Documented 20 Files in 36 Seconds for 5¢ (claude -p) #shorts</h3><p>18 Dec 2026 <span class="chip">short</span></p></div>
+</a><a class="vcard short" href="/videos/vWPLZhcTZSI/">
+  <div class="vthumb"><img src="https://i.ytimg.com/vi/vWPLZhcTZSI/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+  <div class="vmeta"><h3>Python 3.15 Ran My Script 13% Faster. Installing It Took 4 Seconds. #shorts</h3><p>15 Dec 2026 <span class="chip">short</span></p></div>
+</a></div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><span class="prompt">#</span> Python Decoder · built in the open by Harish</p>
+    <p class="foot-links"><a href="https://www.youtube.com/@pythondecoder101">YouTube</a><a href="https://github.com/willowvibe">GitHub</a><a href="https://github.com/willowvibe/pythondecoder-site">Site source</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "be5fd526502d4737995f9f310611cad3"}'></script>
+</body>
+</html>
