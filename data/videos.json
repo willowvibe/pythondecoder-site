@@ -1,5 +1,12 @@
 [
   {
+    "id": "v7vrmSgGVss",
+    "title": "Plan Mode Costs 58% More. Here's What You Actually Get. #shorts",
+    "published": "2026-12-25T13:00:38+00:00",
+    "description": "Same Claude Code refactor, 3 runs straight and 3 runs with plan mode first: switch a chai shop's money from float rupees to integer paise (11 files), scored by 12 hidden checks Claude never saw.\n\n- Straight: about $0.55 and under a minute per run. Plan mode: $0.86, nearly twice as long.\n- Plan mode wrote about 7 more tests per run and never left float rounding behind (one straight run did, and its own tests still passed).\n- Hidden checks: 11.0 vs 11.3 of 12. Both modes missed half-up rounding at least once: read the diff.\n\nClaude Code with Sonnet 5.5; costs as Claude Code reports them. Three runs each, not a benchmark. Your numbers will differ.\nThe full beginner walkthrough, plan mode included, is in Saturday's long video.",
+    "short": true
+  },
+  {
     "id": "DiGQsDwqoUM",
     "title": "Polars Was 2× Faster Than pandas. One Word Made It 3.7×. #shorts",
     "published": "2026-12-22T13:00:14+00:00",
