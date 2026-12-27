@@ -1,5 +1,12 @@
 [
   {
+    "id": "XyN_cnFT-20",
+    "title": "Claude Code for Beginners: Build Your First Real Project (Start to Finish)",
+    "published": "2026-12-26T13:00:24+00:00",
+    "description": "I didn't write a single line of this tool. Claude Code wrote it, tested it with 32 tests, and fixed a bug it found along the way: four prompts, under three minutes of Claude working, about 40 cents as Claude Code reported it.\n\nWe turn last week's UPI data analysis into a real command-line tool: type a month, get that month's payments, money moved and average payment, compared with the month before and the year before, plus a chart. Every output on screen is from a real recorded session (Claude Code 2.1.333, Python 3.15, uv).\n\nThe four habits:\n- Give Claude a CLAUDE.md with your rules (/init)\n- Plan before it codes (plan mode, Shift+Tab)\n- Make it write tests (green tests are proof, \"done\" is not)\n- Read what it made, every time (the same prompts gave American commas in one run)\n\nChapters\n0:00 Intro\n0:20 Chat AI vs Claude Code\n0:48 The project\n1:13 Setup: trust the folder, manual mode\n1:33 Step 1: CLAUDE.md with /init\n2:09 Step 2: plan mode\n2:54 Step 3: it builds\n3:29 Step 4: tests\n3:49 Same prompts, different result\n4:22 The finished tool\n4:46 What it cost\n4:56 Four habits\n\nData: NPCI UPI Product Statistics (monthly), npci.org.in/product/upi/product-statistics.\nWatch first: Your First Data Analysis Project in Python https://youtu.be/n_jcvUSstuc\nMore Claude Code: Build an MCP Server in Python https://youtu.be/R6XMc_unOYA\n\n#claudecode #python #ai #coding #beginners",
+    "short": false
+  },
+  {
     "id": "v7vrmSgGVss",
     "title": "Plan Mode Costs 58% More. Here's What You Actually Get. #shorts",
     "published": "2026-12-25T13:00:38+00:00",
