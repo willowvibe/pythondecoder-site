@@ -1,5 +1,12 @@
 [
   {
+    "id": "0TGxBPuHygs",
+    "title": "I Tried a Cheap Model in Claude Code. Same Bill. #shorts",
+    "published": "2026-12-30T13:00:28+00:00",
+    "description": "Claude Code on GLM-5.4 (Ollama cloud) vs Claude Sonnet 5.5: same 3 jobs, 2 runs each, hidden checks.\n\n- The bill: $0.61 vs $0.62.\n- Quality held up: bug 4/4 both, 36/36 docstrings both, big refactor 11/12 (GLM) vs 10/12 (Sonnet).\n- But GLM took about 4× the turns (165 vs 44), and cached tokens, most of an agent session, cost $0.26 vs $0.10 per million.\n\nCheaper per token isn't cheaper per task. Setup: 3 env vars from Ollama's docs, then claude --model glm-5.4:cloud.\nFull test in Saturday's long video. My numbers, two runs each; yours will differ.",
+    "short": true
+  },
+  {
     "id": "L4Dt92FPoSg",
     "title": "Ruff Found 3 Things flake8 Was Hiding #shorts",
     "published": "2026-12-29T13:00:14+00:00",
