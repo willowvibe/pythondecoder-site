@@ -1,5 +1,12 @@
 [
   {
+    "id": "Hv29G16vb-8",
+    "title": "What Really Happens When You Run print(\"hello\")? Zoom Down to 1 Atom",
+    "published": "2026-12-31T18:30:37+00:00",
+    "description": "One line of Python, followed all the way down: from the laptop screen, through the chip and its copper wiring, into a single transistor, and on to one silicon atom. Then back up nine powers of ten, in 80 seconds.\n\nHappy New Year from Python Decoder.\n\n0:00 One line of Python\n0:05 First it becomes bytecode\n0:13 The processor takes over\n0:20 Python is a program too\n0:27 Copper, ten layers deep\n0:38 \"h\" is a row of switches\n0:45 One switch, turned on\n0:53 The switch is a crystal\n1:00 One silicon atom\n1:07 Back up nine powers of ten\n1:14 And the screen says hello\n\nSizes are typical of a modern chip. The colours are made up. This is a 3D animation, not a recording of a real chip.\n\nA lot of work goes into every video. If it helped, please subscribe. It keeps us making more: https://www.youtube.com/@pythondecoder101?sub_confirmation=1\n\n#python #programming #howcomputerswork #coding #newyear",
+    "short": false
+  },
+  {
     "id": "0TGxBPuHygs",
     "title": "I Tried a Cheap Model in Claude Code. Same Bill. #shorts",
     "published": "2026-12-30T13:00:28+00:00",
