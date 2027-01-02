@@ -43,7 +43,7 @@
   },
   {
     "id": "n_jcvUSstuc",
-    "title": "Data Analyst Project in Python: Real UPI Data, Step by Step",
+    "title": "Pandas vs. Plain Python: A Real-World Data Case Study",
     "published": "2026-12-19T13:00:11+00:00",
     "description": "Build your first real data analysis project in Python: every UPI payment in India, month by month, from NPCI's own numbers.\n\nWhat the code found (128 months, April 2016 to November 2026):\n- October 2026 was the biggest month ever: 2,547 crore UPI payments, ₹31.5 lakh crore.\n- UPI grew 47× from November 2018 to November 2026.\n- The average payment keeps shrinking: ₹1,836 (Nov 2021) → ₹1,260 (Nov 2026).\n- The February trap: since 2021, totals dip every February, but per day they go up. February has only 28 days (29 in a leap year).\n\nChapters\n0:00 Intro\n0:04 The answer first\n0:26 Why real data\n1:04 Step 1: read the CSV with plain Python\n1:47 Step 2: three questions\n3:10 Step 3: one chart with matplotlib\n3:33 The catch: February lies\n4:32 The same project in pandas\n5:09 The data analyst path\n\nData: NPCI UPI Product Statistics (monthly), npci.org.in/product/upi/product-statistics, pulled 4 Dec 2026. Volume in\nmillions converted to crore (÷ 10); value in ₹ crore as published.\nTools: Python 3.15, uv, matplotlib, pandas.\n\nWatch next: file handling in Python https://youtu.be/NKB2pA5kC1U · lists https://youtu.be/rPsqDTDHlqc ·\nPart 1 https://youtu.be/PYPYApR2_uA\n\n#python #dataanalysis #upi #pandas #beginners",
     "short": false
